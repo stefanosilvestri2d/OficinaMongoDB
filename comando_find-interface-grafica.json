@@ -1,0 +1,57 @@
+****************************************************************************
+	       COMANDOS E MÉTODOS - GERAÇÃO DO BANCO DE DADOS DE TESTE - mongoDBCompass (interface gráfica)
+****************************************************************************
+Incluir os documentos na coleção doador, com a criação da estrutura de dados - não há necessidade do comando insertMany.
+Vamos criar um arquivo separado denominado doador.json e doacao.json, com o conteúdo a ser importado. Os arquivos estão no Ava com esses nomes.
+-------------------------------------------------------------------------------------
+Após a inclusão, vamos à etapa de uso do comando find no MongoDBCompass:
+
+1) - Apresentar os seguintes campos da coleção doador: idDoador, cidade do doador, e lanche do doador, os 5 (cinco) primeiros documentos.
+//Copiar as linhas dos campos a ser apresentados e inserir na opção project:
+_id:0,
+idDoador: 1,
+nomDoador: 1,
+"enderecoDoador.dscCidadeDoador": 1,
+dscLancheDoador:1
+//Em options:
+Escolher o valor 5 na caixa limit
+
+2 - Mostrar os dados idDoador, nomDoador, estado do doador Ana Maria Oliveira, usando o operador de igualdade ($eq).
+//Copiar a pesquisa abaixo:
+nomDoador:{$eq:"Ana Maria Oliveira"}
+
+//Copiar as linhas dos campos a ser apresentados e inserir na opção project: 
+_id:0,
+idDoador: 1,
+nomDoador: 1,
+"enderecoDoador.dscUFDoador": 1,
+dscLancheDoador:1
+
+3) Consulta todos os dados dos doadores que moram no estado do Ceará(CE) que tenham 
+tipo sanguíneo 'A' e Fator Rh '+'.
+//Copiar a pesquisa abaixo:
+$and:[{indTipoSangDoador:"O"},{indFatoRhDoador:"+"},
+  {enderecoDoador: {
+    $elemMatch: {
+      dscUFDoador: "CE"
+    }
+  }}]
+
+4)	Listar o código, quantidade de sangue doada e data de doação das doações feitas entre em 2020 abaixo de 300 ml (utilizar comando find).
+
+db.doacao.find(
+    {
+        datDoacao: {
+            $gte: ISODate("2020-01-01T00:00:00Z"), // Início de 2020
+            $lt: ISODate("2021-01-01T00:00:00Z")  // Fim de 2020
+        },
+        qtdSangueDoada: { $lt: 300 } // Quantidade de sangue abaixo de 300 ml
+    },
+    {
+        _id: 0, // Excluir o campo _id
+        idDoacao: 1, // Exibir código da doação
+        qtdSangueDoada: 1, // Exibir quantidade de sangue doada
+        datDoacao: 1 // Exibir data da doação
+    }
+);
+

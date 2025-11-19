@@ -1,0 +1,235 @@
+	COMANDO AGGREGATE E OPÇÕES (uso no mongosh e MongoDBCompass)
+	---------------------------------
+Este arquivo contém os comandos utilizados para prática do comando de agregação, e funciona da seguinte forma:
+- Apresentação do resultado que desejamos da consulta;
+- Comando de agregação no mongosh;
+- Comando de agregação com os estágios necessários na implementação da consulta;
+- A utilização na interface caracter, denominado mongosh, requer apenas a cópia das linhas, com CTRL+C no comando,
+depois clique com botão direito do mouse no mongosh, e após a cópia, basta teclar ENTER para que apareçam os resultados da consulta.
+- No caso do MongoDBCompass, é necessária a construção dos diversos estágios pela qual passa até chegar o resultado final da consulta, conforme mostrado 
+nos vídeos de agregação com uso do MongoDBCompass.
+
+//1 - Selecionar os dados dos doadores e suas doações. Mostrar os 5 (primeiros documentos).
+//$lookup -. Uso de junção. Traz os dados do doador e as doações dele (doacao_info - array com as informações das doações)
+//$limit - limita a quantidade de documentos apresentados na consulta aos 5 primeiros; 
+//Uso no mongosh:
+db.doador.aggregate([
+  {
+    $lookup: {
+      from: "doacao",            
+      localField: "idDoador",    
+      foreignField: "idDoador",          
+      as: "doacao_info"           
+     }
+  }
+  ,
+  {
+  $limit: 5
+  }
+])
+
+//Uso no MongoDBCompass:
+//Criar estágio 1 - $lookup e copiar as linhas:
+      from: "doacao",            
+      localField: "idDoador",    
+      foreignField: "idDoador",          
+      as: "doacao_info"         
+//Criar estágio 2 - $limit e copiar a linha:
+5
+------------------------------------------------------------------------------------
+//2 - Selecionar os dados dos doadores e suas doações. Ordenar em ordem alfabética de nome do doador.
+//$lookup. Uso de junção. Traz os dados do doador e as doações dele (doacao_info - array com as informações das doações)
+//$limit - limita a quantidade de documentos apresentados na consulta aos 10 primeiros; 
+//$sort - Ordenação em ordem alfabética (valor: 1). Ordem decrescente (valor: -1)
+//Uso no mongosh:
+db.doador.aggregate([
+  {
+    $lookup: {
+      from: "doacao",            
+      localField: "idDoador",    
+      foreignField: "idDoador",          
+      as: "doacao_info"           
+    }
+  }  
+  ,
+  {
+  $limit:10
+  }
+  ,
+  {
+    $sort: { nomDoador: 1 }
+  }
+])
+
+//Uso no MongoDBCompass:
+//Criar estágio 1 - $lookup e copiar as linhas:
+      from: "doacao",            
+      localField: "idDoador",    
+      foreignField: "idDoador",          
+      as: "doacoes"         
+//Criar estágio 2 - $limit e copiar a linha:
+10
+//Criar estágio 3 - $sort e copiar a linha:
+ nomDoador: 1
+------------------------------------------------------------------------------------
+//3 - Informa os doadores que estão na coleção doador, mas que não doaram sangue. 
+//$lookup. Traz os dados do doador e as doações dele(doacoes - array com as informações das doações)
+//$match - filtra os dados selecionados, para os doadores que não tem doação.
+//Uso no mongosh:
+db.doador.aggregate([
+  {
+    $lookup: {
+      from: "doacao",
+      localField: "idDoador",
+      foreignField: "idDoador",
+      as: "doacoes"
+    }
+  },
+  {
+    $match: {
+      doacoes: { $eq: [] }
+    }
+  }
+])
+
+//Uso no MongoDBCompass:
+//Criar estágio 1 - $lookup e copiar as linhas:
+      from: "doacao",
+      localField: "idDoador",
+      foreignField: "idDoador",
+      as: "doacoes"
+//Criar estágio 2 - $match e copiar as linhas:
+doacoes: { $eq: [] }
+------------------------------------------------------------------------------------
+//4 - Consulta para mostrar os dados dos doadores e a quantidade de sangue doada, 
+//para os doadores que doaram mais de 600 ml de sangue por vez, entre 2021 e 2022.
+//$unwind - estágio da agregação que desconstroi um array de um documento em múltiplos documentos, cada um contendo um único valor do array.
+//$match - filtra os dados selecionados, para o intervalo de datas e quantidade de sangue solicitados.
+//$project - seleciona as chaves que serão mostradas na consulta. Se à frente da chave tem valor 0(zero), não será mostrada, caso contrário, valor 1 (um)
+//indica chave mostrada; 
+//$sort - Ordena pela chave informada, em ordem crescente (valor 1 à frente da chave)
+. $date - uso no mongosh / ISODate - uso no MongoDBCompass
+
+// Manipulação de datas para interface caracter:
+
+    $match: {
+      "doacoes.datDoacao.$date": {
+        $gte: "2021-01-01T00:00:00.000Z", 
+        $lt: "2023-01-01T00:00:00.000Z" 
+      }
+    }
+	  
+	  //Manipulação de datas para interface gráfica:
+	     $match: {
+        "doacoes.datDoacao": {
+        "$gte": ISODate("2021-01-01T00:00:00.000Z"),
+        "$lt": ISODate("2023-01-01T00:00:00.000Z")
+  }	 
+}  
+	  
+//Comando completo
+// Uso no mongosh:	  
+db.doador.aggregate([
+  {
+    $lookup: {
+      from: "doacao",
+      localField: "idDoador",
+      foreignField: "idDoador",
+      as: "doacoes"
+    } }
+  ,
+  {
+    $unwind: "$doacoes" 
+  },
+  {
+   $match: {
+      "doacoes.datDoacao.$date": {
+    "$gte": ("2021-01-01T00:00:00.000Z"),
+    "$lt": ("2023-01-01T00:00:00.000Z")
+  },
+      "doacoes.qtdSangueDoada": { $gt: 600 }
+  },
+  {
+    $project: {
+      _id: 0,
+      nomDoador: 1,
+      indTipoSangDoador: 1,
+      indFatoRhDoador: 1,
+	  datDoacao: "$doacoes.datDoacao", 
+      qtdSangueDoada: "$doacoes.qtdSangueDoada" 
+ } },
+  {
+    $sort: { nomDoador: 1 }
+  }])
+  
+//Uso no MongoDBCompass:
+//Criar estágio 1 - $lookup e copiar as linhas:
+      from: "doacao",
+      localField: "idDoador",
+      foreignField: "idDoador",
+      as: "doacoes"
+//Criar estágio 2 - $unwind e copiar a linha:
+ "$doacoes" 
+ //Criar estágio 3 - $match e copiar as linhas:
+       "doacoes.datDoacao": {
+    "$gte": ISODate("2021-01-01T00:00:00.000Z"),
+    "$lt": ISODate("2023-01-01T00:00:00.000Z")
+  },
+      "doacoes.qtdSangueDoada": { $gt: 600 }
+//Criar estágio 4 - $project e copiar as linhas:
+     _id: 0,
+      nomDoador: 1,
+      indTipoSangDoador: 1,
+      indFatoRhDoador: 1,
+	  datDoacao: "$doacoes.datDoacao", 
+      qtdSangueDoada: "$doacoes.qtdSangueDoada"
+//Criar estágio 5 - $sort e copiar a linha:
+nomDoador: 1
+-----------------------------------------------------------------------------------------------------
+
+//5 - Consulta para mostrar a quantidade de doadores por tipo sanguíneo.
+//$sortByCount - seleciona a quantidade de dados do doador pela chave informada (tipo sanguíneo)
+//Uso no mongosh:
+db.doador.aggregate([
+  {
+    $sortByCount: "$indTipoSangDoador"
+  }
+])
+//Uso no MongoDBCompass:
+//Criar estágio 1 - $sortByCount e copiar a linha:
+"$indTipoSangDoador"
+-----------------------------------------------------------------------------------------------------
+
+//6 - Cria coleção com uma nova chave, denominada doadorQuantDoacao, campo calculado que informa quantas doações cada doador fez.
+//$addFields - acrescenta esse campo na coleção doador.
+//$out - Agregador que gera a saída com os dados vindos dos estágios anteriores, nomeando a nova coleção.
+//Uso no mongosh:
+db.doador.aggregate([
+  {
+    $lookup: {
+      from: "doacao",
+      localField: "idDoador",
+      foreignField: "idDoador",
+      as: "doacoes"
+    }
+  },
+  {
+    $addFields: {
+      numeroDoacoes: { $size: "$doacoes" }
+    }
+  },
+  {
+    $out: "doadorQuantDoacao"
+  }
+])
+
+//Uso no MongoDBCompass:
+//Criar estágio 1 - $lookup e copiar as linhas:
+      from: "doacao",
+      localField: "idDoador",
+      foreignField: "idDoador",
+      as: "doacoes"
+//Criar estágio 2 - $addFields e copiar a linha:
+numeroDoacoes: { $size: "$doacoes" }
+//Criar estágio 3 - $out e copiar a linha:
+"doadorQuantDoacao"

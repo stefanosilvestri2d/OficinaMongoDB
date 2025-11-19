@@ -1,0 +1,425 @@
+           ------------------------------------------------
+		   LISTA DE OPERADORES (APENAS CONSULTA)
+		   ------------------------------------------------
+//OPERADORES DO MONGODB
+
+//Operadores aritméticos
+
+$add: Adiciona valores.
+$subtract: Subtrai valores.
+$multiply: Multiplica valores.
+$divide: Divide valores.
+$mod: Retorna o resto da divisão.
+
+//Operadores lógicos
+
+$and: Avalia uma expressão lógica e retorna true se todas as expressões forem verdadeiras.
+$or: Avalia uma expressão lógica e retorna true se pelo menos uma das expressões for verdadeira.
+$not: Inverte o valor de uma expressão booleana.
+$nor: Avalia uma expressão lógica e retorna true se nenhuma das expressões for verdadeira.
+
+//Operadores relacionais
+
+$eq: Verifica se os valores são iguais.
+$ne: Verifica se os valores são diferentes.
+$gt: Verifica se o valor à esquerda é maior que o valor à direita.
+$gte: Verifica se o valor à esquerda é maior ou igual ao valor à direita.
+$lt: Verifica se o valor à esquerda é menor que o valor à direita.
+$lte: Verifica se o valor à esquerda é menor ou igual ao valor à direita.
+$in: Verifica se o valor está contido em uma lista de valores.
+$nin: Verifica se o valor não está contido em uma lista de valores.
+    
+****************************************************************************
+	       COMANDOS E MÉTODOS - GERAÇÃO DO BANCO DE DADOS DE TESTE - mongosh (interface caracter)
+
+//1 - Limpar a tela, posicionando o prompt na primeira linha
+cls
+****************************************************************************
+// 2 - Lista os bancos de dados existentes
+show dbs
+-----------------------------------------------------------------------------------------
+// 3 - Cria um database (banco de dados), se já existir, entra nesse banco de dados.
+use bancoDoacaoSangue
+-----------------------------------------------------------------------------------------
+// 4 - Cria coleção doador
+db.createCollection("doador" )
+-----------------------------------------------------------------------------------------
+// 5 - Cria coleção doadorTeste
+db.createCollection("doadorTeste")
+-----------------------------------------------------------------------------------------
+// 6 - Cria coleção doacao
+db.createCollection("doacao" )
+-----------------------------------------------------------------------------------------
+// 7 - Mostra coleções criadas
+show collections
+-----------------------------------------------------------------------------------------
+// 8 - Modelagem de dados BD doador
+// 8.1 - Modelo 1
+{
+"idDoador":2,
+"nomDoador":"Marcos Pereira Rodrigues",
+"indSexoDoador":" M",
+"indTipoSangDoador":"B",
+"indFatoRhDoador":"-",
+"dscEmailDoador":"kcook1@timesonline.co.uk",
+"enderecoDoador":[
+{
+"dscLogradDoador":"Avenida dos Flamboyants",
+"numLogradDoador":330,
+"dscBairroDoador":"Tirol",
+"dscCidadeDoador":"Holambra",
+"dscUFDoador":"SP"
+}
+],
+"dscLancheDoador": [
+"presunto","biscoito","café","pão de queijo","chocolate","queijo"
+]
+}
+
+// 8.2 - Modelo 2
+{
+"idDoador":11,
+"nomDoador":"Luana Lima Pereira",
+"indSexoDoador":" F",
+"indTipoSangDoador":"B",
+"indFatoRhDoador":"+",
+"dscEmailDoador":"tridgwaya@storify.com",
+"enderecoDoador":[
+{
+"dscLogradDoador":"Rua dos Ipês Roxos",
+"numLogradDoador":390,
+"dscBairroDoador":"Umarizal",
+"dscCidadeDoador":"Alto Santo",
+"dscUFDoador":"CE"
+}
+]
+}
+
+// 9 - Inclui os documentos na coleção doador, com a criação da estrutura de dados.
+db.doador.insertMany(
+[{"idDoador":1,"nomDoador":"Ana Maria Oliveira","indSexoDoador":" F","indTipoSangDoador":"AB","indFatoRhDoador":"-","dscEmailDoador":"stownley0@simplemachines.org","enderecoDoador":[{"dscLogradDoador":"Rua dos Pinheiros","numLogradDoador":275,"dscBairroDoador":"Mooca","dscCidadeDoador":"Ponta Grossa","dscUFDoador":"PR"}],"dscLancheDoador": [ "biscoito", "pão de queijo"]},
+{"idDoador":2,"nomDoador":"Marcos Pereira Rodrigues","indSexoDoador":" M","indTipoSangDoador":"B","indFatoRhDoador":"-","dscEmailDoador":"kcook1@timesonline.co.uk","enderecoDoador":[{"dscLogradDoador":"Avenida dos Flamboyants","numLogradDoador":330,"dscBairroDoador":"Tirol","dscCidadeDoador":"Holambra","dscUFDoador":"SP"}],"dscLancheDoador": ["presunto","biscoito","café","pão de queijo","chocolate","queijo"]},
+{"idDoador":3,"nomDoador":"Juliana da Silva Costa","indSexoDoador":" F","indTipoSangDoador":"O","indFatoRhDoador":"-","dscEmailDoador":"cpoveleye2@pen.io","enderecoDoador":[{"dscLogradDoador":"Rua dos Girassóis Amarelos","numLogradDoador":150,"dscBairroDoador":"Umarizal","dscCidadeDoador":"Caucaia","dscUFDoador":"CE"}],"dscLancheDoador": [ "presunto" ]},
+{"idDoador":4,"nomDoador":"Lucas Souza Almeida","indSexoDoador":" M","indTipoSangDoador":"AB","indFatoRhDoador":"-","dscEmailDoador":"lallchorne3@nasa.gov","enderecoDoador":[{"dscLogradDoador":"Rua das Orquídeas","numLogradDoador":205,"dscBairroDoador":"São Marcos","dscCidadeDoador":"Ribeirão Pires","dscUFDoador":"SP"}],"dscLancheDoador": [ "pão de queijo", "água" ]},
+{"idDoador":5,"nomDoador":"Mariana Costa Pereira","indSexoDoador":" F","indTipoSangDoador":"B","indFatoRhDoador":"-","dscEmailDoador":"boglevie4@t-online.de","enderecoDoador":[{"dscLogradDoador":"Avenida São Paulo","numLogradDoador":630,"dscBairroDoador":"Setor Central","dscCidadeDoador":"Gravataí","dscUFDoador":"CE"}],"dscLancheDoador": [ "pão de queijo", "presunto", "queijo", "leite", "pão", "água" ]},
+{"idDoador":6,"nomDoador":"Gabriel Almeida Nunes","indSexoDoador":" M","indTipoSangDoador":"O","indFatoRhDoador":"+","dscEmailDoador":"tdougherty5@ed.gov","enderecoDoador":[{"dscLogradDoador":"Avenida dos Ipês","numLogradDoador":780,"dscBairroDoador":"Jardim América","dscCidadeDoador":"Gravataí","dscUFDoador":"CE"}],"dscLancheDoador": [ "pão de queijo", "presunto" ]},
+{"idDoador":7,"nomDoador":"Camila Ferreira Silva","indSexoDoador":" F","indTipoSangDoador":"A","indFatoRhDoador":"-","dscEmailDoador":"purridge6@loc.gov","enderecoDoador":[{"dscLogradDoador":"Avenida Brigadeiro Luis Antônio","numLogradDoador":510,"dscBairroDoador":"Independência","dscCidadeDoador":"Santos","dscUFDoador":"SP"}],"dscLancheDoador": [ "chocolate" ]},
+{"idDoador":8,"nomDoador":"Rafael Rodrigues Santos","indSexoDoador":" M","indTipoSangDoador":"O","indFatoRhDoador":"-","dscEmailDoador":"mharverson7@dailymotion.com","enderecoDoador":[{"dscLogradDoador":"Rua dos Lírios","numLogradDoador":360,"dscBairroDoador":"Enseada do Suá","dscCidadeDoador":"Gravataí","dscUFDoador":"CE"}],"dscLancheDoador": [ "chocolate", "pão de queijo", "biscoito", "café", "pão", "suco" ]},
+{"idDoador":9,"nomDoador":"Larissa Nunes Oliveira","indSexoDoador":" F","indTipoSangDoador":"AB","indFatoRhDoador":"+","dscEmailDoador":"fjeffcoate8@washingtonpost.com","enderecoDoador":[{"dscLogradDoador":"Avenida das Camélias","numLogradDoador":570,"dscBairroDoador":"Adrianópolis","dscCidadeDoador":"Itapipoca","dscUFDoador":"CE"}],"dscLancheDoador": [ "chocolate", "pão de queijo", "leite" ]},
+{"idDoador":10,"nomDoador":"Bruno Cardoso Almeida","indSexoDoador":" M","indTipoSangDoador":"AB","indFatoRhDoador":"-","dscEmailDoador":"amenat9@cargocollective.com","enderecoDoador":[{"dscLogradDoador":"Avenida das Roseiras","numLogradDoador":680,"dscBairroDoador":"Pajuçara","dscCidadeDoador":"Acrelândia","dscUFDoador":"AC"}],"dscLancheDoador": [ "biscoito", "água", "suco", "pão de queijo" ]},
+{"idDoador":11,"nomDoador":"Luana Lima Pereira","indSexoDoador":" F","indTipoSangDoador":"B","indFatoRhDoador":"+","dscEmailDoador":"tridgwaya@storify.com","enderecoDoador":[{"dscLogradDoador":"Rua dos Ipês Roxos","numLogradDoador":390,"dscBairroDoador":"Umarizal","dscCidadeDoador":"Alto Santo","dscUFDoador":"CE"}]},
+{"idDoador":12,"nomDoador":"Thiago Martins Ferreira","indSexoDoador":" M","indTipoSangDoador":"O","indFatoRhDoador":"-","dscEmailDoador":"cbramfordb@hp.com","enderecoDoador":[{"dscLogradDoador":"Rua do Ouvidor","numLogradDoador":95,"dscBairroDoador":"Calçada","dscCidadeDoador":"Itapipoca","dscUFDoador":"CE"}]},
+{"idDoador":13,"nomDoador":"Amanda Barbosa Silva","indSexoDoador":" F","indTipoSangDoador":"O","indFatoRhDoador":"+","dscEmailDoador":"rperullic@free.fr","enderecoDoador":[{"dscLogradDoador":"Rua dos Cedros Vermelhos","numLogradDoador":210,"dscBairroDoador":"Calçada","dscCidadeDoador":"Caucaia","dscUFDoador":"CE"}]},
+{"idDoador":14,"nomDoador":"Carlos Gomes Oliveira","indSexoDoador":" M","indTipoSangDoador":"AB","indFatoRhDoador":"-","dscEmailDoador":"frosomand@jalbum.net","enderecoDoador":[{"dscLogradDoador":"Avenida dos Girass¢is","numLogradDoador":680,"dscBairroDoador":"Batista Campos","dscCidadeDoador":"Campestre","dscUFDoador":"AL"}]},
+{"idDoador":15,"nomDoador":"Letícia Vieira Santos","indSexoDoador":" F","indTipoSangDoador":"A","indFatoRhDoador":"-","dscEmailDoador":"rjohnese@auda.org.au","enderecoDoador":[{"dscLogradDoador":"Avenida das Roseiras","numLogradDoador":655,"dscBairroDoador":"Tirol","dscCidadeDoador":"Santos","dscUFDoador":"SP"}]},
+{"idDoador":16,"nomDoador":"Marcelo Ribeiro Pereira","indSexoDoador":" M","indTipoSangDoador":"B","indFatoRhDoador":"-","dscEmailDoador":"rburkettf@sciencedirect.com","enderecoDoador":[{"dscLogradDoador":"Avenida dos Girassóis","numLogradDoador":710,"dscBairroDoador":"Santo Amaro","dscCidadeDoador":"Ponta Grossa","dscUFDoador":"PR"}]},
+{"idDoador":17,"nomDoador":"Isabela Fernandes Lima","indSexoDoador":" F","indTipoSangDoador":"O","indFatoRhDoador":"+","dscEmailDoador":"amillomg@msu.edu","enderecoDoador":[{"dscLogradDoador":"Rua das Acácias","numLogradDoador":120,"dscBairroDoador":"Centro","dscCidadeDoador":"Caucaia","dscUFDoador":"CE"}]},
+{"idDoador":18,"nomDoador":"André Carvalho Silva","indSexoDoador":" M","indTipoSangDoador":"O","indFatoRhDoador":"+","dscEmailDoador":"lgooldingh@mapquest.com","enderecoDoador":[{"dscLogradDoador":"Avenida das Begônias","numLogradDoador":510,"dscBairroDoador":"Enseada do Suá","dscCidadeDoador":"Campestre","dscUFDoador":"AL"}]},
+{"idDoador":19,"nomDoador":"Fernanda Oliveira Costa","indSexoDoador":" F","indTipoSangDoador":"AB","indFatoRhDoador":"-","dscEmailDoador":"jwarrieri@sphinn.com","enderecoDoador":[{"dscLogradDoador":"Avenida Copacabana","numLogradDoador":88,"dscBairroDoador":"Vila Rica","dscCidadeDoador":"Santos","dscUFDoador":"SP"}]},
+{"idDoador":20,"nomDoador":"Lucas Silva Santos","indSexoDoador":" M","indTipoSangDoador":"B","indFatoRhDoador":"+","dscEmailDoador":"hmatyjaj@slideshare.net","enderecoDoador":[{"dscLogradDoador":"Avenida dos Ipês","numLogradDoador":780,"dscBairroDoador":"Independência","dscCidadeDoador":"Holambra","dscUFDoador":"SP"}]},
+{"idDoador":21,"nomDoador":"Carolina Santos Almeida","indSexoDoador":" F","indTipoSangDoador":"O","indFatoRhDoador":"+","dscEmailDoador":"cbeediek@sfgate.com","enderecoDoador":[{"dscLogradDoador":"Rua dos Jasmins","numLogradDoador":240,"dscBairroDoador":"Batista Campos","dscCidadeDoador":"São Mateus","dscUFDoador":"ES"}]},
+{"idDoador":22,"nomDoador":"Gabriel Pereira Silva","indSexoDoador":" M","indTipoSangDoador":"AB","indFatoRhDoador":"-","dscEmailDoador":"hriguardl@dedecms.com","enderecoDoador":[{"dscLogradDoador":"Rua das Violetas","numLogradDoador":200,"dscBairroDoador":"Cidade Nova","dscCidadeDoador":"Santos","dscUFDoador":"SP"}]},
+{"idDoador":23,"nomDoador":"Júlia Oliveira Costa","indSexoDoador":" F","indTipoSangDoador":"A","indFatoRhDoador":"+","dscEmailDoador":"hbarczynskim@shinystat.com","enderecoDoador":[{"dscLogradDoador":"Avenida das Margaridas","numLogradDoador":475,"dscBairroDoador":"Menino Deus","dscCidadeDoador":"Ribeirão Pires","dscUFDoador":"SP"}]},
+{"idDoador":24,"nomDoador":"Rafael Costa Lima","indSexoDoador":" M","indTipoSangDoador":"A","indFatoRhDoador":"-","dscEmailDoador":"gwyren@prweb.com","enderecoDoador":[{"dscLogradDoador":"Avenida das Hortênsias","numLogradDoador":480,"dscBairroDoador":"Tirol","dscCidadeDoador":"Santos","dscUFDoador":"SP"}]},
+{"idDoador":25,"nomDoador":"Manuela Almeida Santos","indSexoDoador":" F","indTipoSangDoador":"AB","indFatoRhDoador":"+","dscEmailDoador":"daymerico@cisco.com","enderecoDoador":[{"dscLogradDoador":"Rua dos Jasmins","numLogradDoador":260,"dscBairroDoador":"Parque do Lago","dscCidadeDoador":"Itapipoca","dscUFDoador":"CE"}]},
+{"idDoador":26,"nomDoador":"Gustavo Ferreira Silva","indSexoDoador":" M","indTipoSangDoador":"B","indFatoRhDoador":"-","dscEmailDoador":"ngreenacrep@rambler.ru","enderecoDoador":[{"dscLogradDoador":"Avenida das Papoulas","numLogradDoador":695,"dscBairroDoador":"Boa Vista","dscCidadeDoador":"Santos","dscUFDoador":"SP"}]},
+{"idDoador":27,"nomDoador":"Ana Clara Rodrigues Almeida","indSexoDoador":" F","indTipoSangDoador":"AB","indFatoRhDoador":"-","dscEmailDoador":"hstigellq@ow.ly","enderecoDoador":[{"dscLogradDoador":"Rua das Acácias","numLogradDoador":120,"dscBairroDoador":"Umarizal","dscCidadeDoador":"Gravataí","dscUFDoador":"CE"}]},
+{"idDoador":28,"nomDoador":"Matheus Nunes Costa","indSexoDoador":" M","indTipoSangDoador":"B","indFatoRhDoador":"-","dscEmailDoador":"ccarlessor@umn.edu","enderecoDoador":[{"dscLogradDoador":"Rua dos Jasmins","numLogradDoador":240,"dscBairroDoador":"Enseada do Suá","dscCidadeDoador":"Holambra","dscUFDoador":"SP"}]},
+{"idDoador":29,"nomDoador":"Laura Cardoso Pereira","indSexoDoador":" F","indTipoSangDoador":"AB","indFatoRhDoador":"-","dscEmailDoador":"gcaulwells@merriam-webster.com","enderecoDoador":[{"dscLogradDoador":"Avenida das Magnólias","numLogradDoador":490,"dscBairroDoador":"Tambiá","dscCidadeDoador":"Ribeirão Pires","dscUFDoador":"SP"}]},
+{"idDoador":30,"nomDoador":"Pedro Lima Santos","indSexoDoador":" M","indTipoSangDoador":"B","indFatoRhDoador":"-","dscEmailDoador":"mbenfordt@plala.or.jp","enderecoDoador":[{"dscLogradDoador":"Rua Estados Unidos","numLogradDoador":213,"dscBairroDoador":"Tambiá","dscCidadeDoador":"Capixaba","dscUFDoador":"AC"}]},
+{"idDoador":31,"nomDoador":"Vitória Martins Oliveira","indSexoDoador":" F","indTipoSangDoador":"B","indFatoRhDoador":"-","dscEmailDoador":"wiohananofu@imageshack.us","enderecoDoador":[{"dscLogradDoador":"Rua dos Cravos","numLogradDoador":125,"dscBairroDoador":"Calçada","dscCidadeDoador":"Holambra","dscUFDoador":"SP"}]},
+{"idDoador":32,"nomDoador":"Bruno Barbosa Almeida","indSexoDoador":" M","indTipoSangDoador":"AB","indFatoRhDoador":"-","dscEmailDoador":"lmccreeryv@etsy.com","enderecoDoador":[{"dscLogradDoador":"Avenida das Roseiras","numLogradDoador":655,"dscBairroDoador":"Jardim das Palmeiras","dscCidadeDoador":"Alto Santo","dscUFDoador":"CE"}]},
+{"idDoador":33,"nomDoador":"Maria Gomes Silva","indSexoDoador":" F","indTipoSangDoador":"O","indFatoRhDoador":"+","dscEmailDoador":"bbrethertonw@privacy.gov.au","enderecoDoador":[{"dscLogradDoador":"Avenida dos Girassóis","numLogradDoador":660,"dscBairroDoador":"Pajuçara","dscCidadeDoador":"Gravataí","dscUFDoador":"CE"}]},
+{"idDoador":34,"nomDoador":"Felipe Vieira Santos","indSexoDoador":" M","indTipoSangDoador":"A","indFatoRhDoador":"+","dscEmailDoador":"ahaselhurstx@huffingtonpost.com","enderecoDoador":[{"dscLogradDoador":"Rua dos Narcisos","numLogradDoador":340,"dscBairroDoador":"Jardim América","dscCidadeDoador":"Campestre","dscUFDoador":"AL"}]},
+{"idDoador":35,"nomDoador":"Bruna Ribeiro Pereira","indSexoDoador":" F","indTipoSangDoador":"O","indFatoRhDoador":"-","dscEmailDoador":"rgowanlocky@businessinsider.com","enderecoDoador":[{"dscLogradDoador":"Rua dos Cravos","numLogradDoador":145,"dscBairroDoador":"Pajuçara","dscCidadeDoador":"Ponta Grossa","dscUFDoador":"PR"}]},
+{"idDoador":36,"nomDoador":"Thiago Fernandes Silva","indSexoDoador":" M","indTipoSangDoador":"O","indFatoRhDoador":"+","dscEmailDoador":"mairdriez@godaddy.com","enderecoDoador":[{"dscLogradDoador":"Avenida das Papoulas","numLogradDoador":695,"dscBairroDoador":"Jardim da Penha","dscCidadeDoador":"Capixaba","dscUFDoador":"AC"}]},
+{"idDoador":37,"nomDoador":"Letícia Carvalho Santos","indSexoDoador":" F","indTipoSangDoador":"AB","indFatoRhDoador":"+","dscEmailDoador":"fchastagnier10@adobe.com","enderecoDoador":[{"dscLogradDoador":"Rua dos Pinheiros","numLogradDoador":285,"dscBairroDoador":"Centro","dscCidadeDoador":"Santos","dscUFDoador":"SP"}]},
+{"idDoador":38,"nomDoador":"Lucas Oliveira Costa","indSexoDoador":" M","indTipoSangDoador":"AB","indFatoRhDoador":"-","dscEmailDoador":"hhamlet11@elegantthemes.com","enderecoDoador":[{"dscLogradDoador":"Avenida dos Girassóis","numLogradDoador":690,"dscBairroDoador":"Vila Rica","dscCidadeDoador":"Holambra","dscUFDoador":"SP"}]},
+{"idDoador":39,"nomDoador":"Juliana Souza Almeida","indSexoDoador":" F","indTipoSangDoador":"O","indFatoRhDoador":"-","dscEmailDoador":"fdonaho12@odnoklassniki.ru","enderecoDoador":[{"dscLogradDoador":"Rua dos Narcisos","numLogradDoador":355,"dscBairroDoador":"São Marcos","dscCidadeDoador":"Holambra","dscUFDoador":"SP"}]},
+{"idDoador":40,"nomDoador":"Rafael Pereira Silva","indSexoDoador":" M","indTipoSangDoador":"B","indFatoRhDoador":"+","dscEmailDoador":"fvittore13@nytimes.com","enderecoDoador":[{"dscLogradDoador":"Avenida dos Manacás","numLogradDoador":620,"dscBairroDoador":"Parque do Lago","dscCidadeDoador":"Ponta Grossa","dscUFDoador":"PR"}]},
+{"idDoador":41,"nomDoador":"Amanda Costa Oliveira","indSexoDoador":" F","indTipoSangDoador":"O","indFatoRhDoador":"-","dscEmailDoador":"hmcvey14@desdev.cn","enderecoDoador":[{"dscLogradDoador":"Avenida Paulista Norte","numLogradDoador":160,"dscBairroDoador":"Enseada do Suá","dscCidadeDoador":"Campo Grande","dscUFDoador":"MS"}]},
+{"idDoador":42,"nomDoador":"André Barbosa Santos","indSexoDoador":" M","indTipoSangDoador":"A","indFatoRhDoador":"+","dscEmailDoador":"jfayter15@symantec.com","enderecoDoador":[{"dscLogradDoador":"Avenida das Roseiras","numLogradDoador":680,"dscBairroDoador":"Batista Campos","dscCidadeDoador":"Itapipoca","dscUFDoador":"CE"}]},
+{"idDoador":43,"nomDoador":"Larissa Gomes Silva","indSexoDoador":" F","indTipoSangDoador":"B","indFatoRhDoador":"+","dscEmailDoador":"emagrannell16@pagesperso-orange.fr","enderecoDoador":[{"dscLogradDoador":"Avenida das Papoulas","numLogradDoador":695,"dscBairroDoador":"Vila Rica","dscCidadeDoador":"Itapipoca","dscUFDoador":"CE"}]},
+{"idDoador":44,"nomDoador":"Gabriel Fernandes Lima","indSexoDoador":" M","indTipoSangDoador":"A","indFatoRhDoador":"+","dscEmailDoador":"cstillman17@cpanel.net","enderecoDoador":[{"dscLogradDoador":"Avenida das Dálias","numLogradDoador":710,"dscBairroDoador":"Santa Cruz","dscCidadeDoador":"Campo Grande","dscUFDoador":"MS"}]},
+{"idDoador":45,"nomDoador":"Camila Vieira Costa","indSexoDoador":" F","indTipoSangDoador":"AB","indFatoRhDoador":"-","dscEmailDoador":"dshillingford18@noaa.gov","enderecoDoador":[{"dscLogradDoador":"Avenida Faria Lima","numLogradDoador":560,"dscBairroDoador":"Boa Vista","dscCidadeDoador":"Ponta Grossa","dscUFDoador":"PR"}]},
+{"idDoador":46,"nomDoador":"Marcelo Carvalho Silva","indSexoDoador":" M","indTipoSangDoador":"B","indFatoRhDoador":"-","dscEmailDoador":"mcunnane19@skype.com","enderecoDoador":[{"dscLogradDoador":"Avenida das Hortênsias","numLogradDoador":530,"dscBairroDoador":"Jardim da Penha","dscCidadeDoador":"Holambra","dscUFDoador":"SP"}]},
+{"idDoador":47,"nomDoador":"Isabela Oliveira Almeida","indSexoDoador":" F","indTipoSangDoador":"B","indFatoRhDoador":"-","dscEmailDoador":"jworge1a@cdc.gov","enderecoDoador":[{"dscLogradDoador":"Rua Maria Antonia","numLogradDoador":180,"dscBairroDoador":"Jardim da Penha","dscCidadeDoador":"Campo Grande","dscUFDoador":"MS"}]},
+{"idDoador":48,"nomDoador":"Marcos Silva Santos","indSexoDoador":" M","indTipoSangDoador":"A","indFatoRhDoador":"-","dscEmailDoador":"lchittenden1b@ucsd.edu","enderecoDoador":[{"dscLogradDoador":"Avenida das Roseiras","numLogradDoador":655,"dscBairroDoador":"Jardim da Penha","dscCidadeDoador":"Acrelândia","dscUFDoador":"AC"}]},
+{"idDoador":49,"nomDoador":"Manuela Santos Almeida","indSexoDoador":" F","indTipoSangDoador":"B","indFatoRhDoador":"-","dscEmailDoador":"hcisland1c@cbslocal.com","enderecoDoador":[{"dscLogradDoador":"Rua dos Jasmins","numLogradDoador":230,"dscBairroDoador":"Centro","dscCidadeDoador":"Ribeirão Pires","dscUFDoador":"SP"}]},
+{"idDoador":50,"nomDoador":"Gustavo Pereira Silva","indSexoDoador":" M","indTipoSangDoador":"O","indFatoRhDoador":"-","dscEmailDoador":"lgave1d@geocities.jp","enderecoDoador":[{"dscLogradDoador":"Avenida dos Flamboyants","numLogradDoador":350,"dscBairroDoador":"Mooca","dscCidadeDoador":"Alto Santo","dscUFDoador":"CE"}]},
+{"idDoador":51,"nomDoador":"Carolina Oliveira Costa","indSexoDoador":" F","indTipoSangDoador":"O","indFatoRhDoador":"+","dscEmailDoador":"ksawfoot1e@multiply.com","enderecoDoador":[{"dscLogradDoador":"Avenida Brigadeiro Luis Antônio","numLogradDoador":510,"dscBairroDoador":"Independência","dscCidadeDoador":"Capixaba","dscUFDoador":"AC"}]},
+{"idDoador":52,"nomDoador":"Matheus Almeida Silva","indSexoDoador":" M","indTipoSangDoador":"O","indFatoRhDoador":"-","dscEmailDoador":"npavinese1f@slate.com","enderecoDoador":[{"dscLogradDoador":"Avenida das Papoulas","numLogradDoador":720,"dscBairroDoador":"Tambiá","dscCidadeDoador":"Ponta Grossa","dscUFDoador":"PR"}]},
+{"idDoador":53,"nomDoador":"Fernanda Ferreira Lima","indSexoDoador":" F","indTipoSangDoador":"A","indFatoRhDoador":"-","dscEmailDoador":"hkarpmann1g@gizmodo.com","enderecoDoador":[{"dscLogradDoador":"Rua dos Lírios","numLogradDoador":360,"dscBairroDoador":"Pajuçara","dscCidadeDoador":"Itapipoca","dscUFDoador":"CE"}]},
+{"idDoador":54,"nomDoador":"Pedro Rodrigues Santos","indSexoDoador":" M","indTipoSangDoador":"A","indFatoRhDoador":"+","dscEmailDoador":"jpaullin1h@networksolutions.com","enderecoDoador":[{"dscLogradDoador":"Avenida das Camélias","numLogradDoador":570,"dscBairroDoador":"Batista Campos","dscCidadeDoador":"Holambra","dscUFDoador":"SP"}]},
+{"idDoador":55,"nomDoador":"Luana Lima Pereira","indSexoDoador":" F","indTipoSangDoador":"B","indFatoRhDoador":"-","dscEmailDoador":"gdriver1i@ebay.com","enderecoDoador":[{"dscLogradDoador":"Avenida das Begônias","numLogradDoador":560,"dscBairroDoador":"São José","dscCidadeDoador":"Itapipoca","dscUFDoador":"CE"}]},
+{"idDoador":56,"nomDoador":"Felipe Ribeiro Almeida","indSexoDoador":" M","indTipoSangDoador":"A","indFatoRhDoador":"+","dscEmailDoador":"cmccutcheon1j@list-manage.com","enderecoDoador":[{"dscLogradDoador":"Rua dos Lírios","numLogradDoador":340,"dscBairroDoador":"Enseada do Suá","dscCidadeDoador":"Alto Santo","dscUFDoador":"CE"}]},
+{"idDoador":57,"nomDoador":"Júlia Fernandes Silva","indSexoDoador":" F","indTipoSangDoador":"B","indFatoRhDoador":"-","dscEmailDoador":"kneathway1k@sciencedaily.com","enderecoDoador":[{"dscLogradDoador":"Avenida das Nações Unidas","numLogradDoador":710,"dscBairroDoador":"Bom Jesus","dscCidadeDoador":"Acrelândia","dscUFDoador":"AC"}]},
+{"idDoador":58,"nomDoador":"Thiago Carvalho Santos","indSexoDoador":" M","indTipoSangDoador":"B","indFatoRhDoador":"-","dscEmailDoador":"bmonelli1l@g.co","enderecoDoador":[{"dscLogradDoador":"Avenida Brigadeiro Luis Antônio","numLogradDoador":510,"dscBairroDoador":"Vila Rica","dscCidadeDoador":"Ponta Grossa","dscUFDoador":"PR"}]},
+{"idDoador":59,"nomDoador":"Bruna Oliveira Lima","indSexoDoador":" F","indTipoSangDoador":"AB","indFatoRhDoador":"-","dscEmailDoador":"selse1m@craigslist.org","enderecoDoador":[{"dscLogradDoador":"Avenida dos Flamboyants","numLogradDoador":330,"dscBairroDoador":"Menino Deus","dscCidadeDoador":"São Mateus","dscUFDoador":"ES"}]},
+{"idDoador":60,"nomDoador":"Lucas Gomes Pereira","indSexoDoador":" M","indTipoSangDoador":"B","indFatoRhDoador":"+","dscEmailDoador":"kgrimwood1n@freewebs.com","enderecoDoador":[{"dscLogradDoador":"Avenida dos Antúrios","numLogradDoador":420,"dscBairroDoador":"Tambiá","dscCidadeDoador":"Alto Santo","dscUFDoador":"CE"}]},
+{"idDoador":61,"nomDoador":"Ana Clara Martins Silva","indSexoDoador":" F","indTipoSangDoador":"A","indFatoRhDoador":"-","dscEmailDoador":"cwinckle1o@deviantart.com","enderecoDoador":[{"dscLogradDoador":"Avenida das Dálias","numLogradDoador":695,"dscBairroDoador":"Bom Jesus","dscCidadeDoador":"Caucaia","dscUFDoador":"CE"}]},
+{"idDoador":62,"nomDoador":"Rafael Barbosa Almeida","indSexoDoador":" M","indTipoSangDoador":"AB","indFatoRhDoador":"-","dscEmailDoador":"epeppard1p@apple.com","enderecoDoador":[{"dscLogradDoador":"Avenida Goi s","numLogradDoador":540,"dscBairroDoador":"Menino Deus","dscCidadeDoador":"Itapipoca","dscUFDoador":"CE"}]},
+{"idDoador":63,"nomDoador":"Laura Gomes Oliveira","indSexoDoador":" F","indTipoSangDoador":"O","indFatoRhDoador":"-","dscEmailDoador":"hkilian1q@qq.com","enderecoDoador":[{"dscLogradDoador":"Avenida Presidente Vargas","numLogradDoador":330,"dscBairroDoador":"Liberdade","dscCidadeDoador":"Campo Grande","dscUFDoador":"MS"}]},
+{"idDoador":64,"nomDoador":"Bruno Vieira Silva","indSexoDoador":" M","indTipoSangDoador":"AB","indFatoRhDoador":"+","dscEmailDoador":"eetty1r@ihg.com","enderecoDoador":[{"dscLogradDoador":"Rua das Laranjeiras","numLogradDoador":150,"dscBairroDoador":"Independência","dscCidadeDoador":"Campestre","dscUFDoador":"AL"}]},
+{"idDoador":65,"nomDoador":"Maria Ribeiro Costa","indSexoDoador":" F","indTipoSangDoador":"O","indFatoRhDoador":"-","dscEmailDoador":"ewale1s@forbes.com","enderecoDoador":[{"dscLogradDoador":"Rua 25 de Março","numLogradDoador":220,"dscBairroDoador":"São José","dscCidadeDoador":"Caucaia","dscUFDoador":"CE"}]},
+{"idDoador":66,"nomDoador":"André Fernandes Lima","indSexoDoador":" M","indTipoSangDoador":"AB","indFatoRhDoador":"-","dscEmailDoador":"ghatto1t@gov.uk","enderecoDoador":[{"dscLogradDoador":"Avenida das Magnólias","numLogradDoador":490,"dscBairroDoador":"Mooca","dscCidadeDoador":"Caucaia","dscUFDoador":"CE"}]},
+{"idDoador":67,"nomDoador":"Vitória Carvalho Silva","indSexoDoador":" F","indTipoSangDoador":"A","indFatoRhDoador":"-","dscEmailDoador":"ptomasicchio1u@goodreads.com","enderecoDoador":[{"dscLogradDoador":"Avenida Atlântica","numLogradDoador":75,"dscBairroDoador":"Liberdade","dscCidadeDoador":"Acrelândia","dscUFDoador":"AC"}]},
+{"idDoador":68,"nomDoador":"Gabriel Oliveira Santos","indSexoDoador":" M","indTipoSangDoador":"B","indFatoRhDoador":"+","dscEmailDoador":"dkenyon1v@msu.edu","enderecoDoador":[{"dscLogradDoador":"Avenida dos Flamboyants","numLogradDoador":290,"dscBairroDoador":"Batista Campos","dscCidadeDoador":"Campo Grande","dscUFDoador":"MS"}]},
+{"idDoador":69,"nomDoador":"Juliana Souza Almeida","indSexoDoador":" F","indTipoSangDoador":"AB","indFatoRhDoador":"+","dscEmailDoador":"gchurchward1w@tmall.com","enderecoDoador":[{"dscLogradDoador":"Rua dos Ipês Roxos","numLogradDoador":390,"dscBairroDoador":"São José","dscCidadeDoador":"Gravataí","dscUFDoador":"CE"}]},
+{"idDoador":70,"nomDoador":"Marcos Pereira Lima","indSexoDoador":" M","indTipoSangDoador":"A","indFatoRhDoador":"-","dscEmailDoador":"ogabbatt1x@naver.com","enderecoDoador":[{"dscLogradDoador":"Rua dos Jardins","numLogradDoador":195,"dscBairroDoador":"Independência","dscCidadeDoador":"Caucaia","dscUFDoador":"CE"}]},
+{"idDoador":71,"nomDoador":"Camila Costa Silva","indSexoDoador":" F","indTipoSangDoador":"A","indFatoRhDoador":"-","dscEmailDoador":"dsmeuin1y@salon.com","enderecoDoador":[{"dscLogradDoador":"Avenida das Américas","numLogradDoador":670,"dscBairroDoador":"Batista Campos","dscCidadeDoador":"Campestre","dscUFDoador":"AL"}]},
+{"idDoador":72,"nomDoador":"Marcelo Barbosa Almeida","indSexoDoador":" M","indTipoSangDoador":"A","indFatoRhDoador":"+","dscEmailDoador":"cwrightim1z@surveymonkey.com","enderecoDoador":[{"dscLogradDoador":"Avenida dos Antúrios","numLogradDoador":410,"dscBairroDoador":"Jardim da Penha","dscCidadeDoador":"Holambra","dscUFDoador":"SP"}]},
+{"idDoador":73,"nomDoador":"Isabela Gomes Oliveira","indSexoDoador":" F","indTipoSangDoador":"O","indFatoRhDoador":"-","dscEmailDoador":"hmarvell20@bloglines.com","enderecoDoador":[{"dscLogradDoador":"Avenida dos Antúrios","numLogradDoador":400,"dscBairroDoador":"Independência","dscCidadeDoador":"São Mateus","dscUFDoador":"ES"}]},
+{"idDoador":74,"nomDoador":"Matheus Fernandes Lima","indSexoDoador":" M","indTipoSangDoador":"AB","indFatoRhDoador":"-","dscEmailDoador":"dmcauley21@state.gov","enderecoDoador":[{"dscLogradDoador":"Avenida das Roseiras","numLogradDoador":680,"dscBairroDoador":"Boa Vista","dscCidadeDoador":"Holambra","dscUFDoador":"SP"}]},
+{"idDoador":75,"nomDoador":"Larissa Carvalho Silva","indSexoDoador":" F","indTipoSangDoador":"O","indFatoRhDoador":"-","dscEmailDoador":"djenteau22@ca.gov","enderecoDoador":[{"dscLogradDoador":"Rua Bela Vista","numLogradDoador":285,"dscBairroDoador":"Calçada","dscCidadeDoador":"Acrelândia","dscUFDoador":"AC"}]},
+{"idDoador":76,"nomDoador":"Gustavo Silva Santos","indSexoDoador":" M","indTipoSangDoador":"A","indFatoRhDoador":"+","dscEmailDoador":"bvost23@usnews.com","enderecoDoador":[{"dscLogradDoador":"Avenida Brigadeiro Faria Lima","numLogradDoador":655,"dscBairroDoador":"Centro","dscCidadeDoador":"Holambra","dscUFDoador":"SP"}]},
+{"idDoador":77,"nomDoador":"Carolina Santos Almeida","indSexoDoador":" F","indTipoSangDoador":"A","indFatoRhDoador":"-","dscEmailDoador":"aoverill24@wunderground.com","enderecoDoador":[{"dscLogradDoador":"Avenida Juscelino Kubitschek","numLogradDoador":700,"dscBairroDoador":"Mooca","dscCidadeDoador":"Gravataí","dscUFDoador":"CE"}]},
+{"idDoador":78,"nomDoador":"Pedro Almeida Silva","indSexoDoador":" M","indTipoSangDoador":"A","indFatoRhDoador":"-","dscEmailDoador":"mdilston25@163.com","enderecoDoador":[{"dscLogradDoador":"Rua Estados Unidos","numLogradDoador":213,"dscBairroDoador":"Umarizal","dscCidadeDoador":"Ribeirão Pires","dscUFDoador":"SP"}]},
+{"idDoador":79,"nomDoador":"Fernanda Ferreira Lima","indSexoDoador":" F","indTipoSangDoador":"AB","indFatoRhDoador":"-","dscEmailDoador":"mthurlbeck26@reddit.com","enderecoDoador":[{"dscLogradDoador":"Rua dos Carvalhos","numLogradDoador":390,"dscBairroDoador":"Adrianópolis","dscCidadeDoador":"São Mateus","dscUFDoador":"ES"}]},
+{"idDoador":80,"nomDoador":"Felipe Rodrigues Santos","indSexoDoador":" M","indTipoSangDoador":"A","indFatoRhDoador":"+","dscEmailDoador":"jdubois27@wikipedia.org","enderecoDoador":[{"dscLogradDoador":"Avenida Faria Lima","numLogradDoador":560,"dscBairroDoador":"Umarizal","dscCidadeDoador":"Santos","dscUFDoador":"SP"}]},
+{"idDoador":81,"nomDoador":"Letícia Lima Pereira","indSexoDoador":" F","indTipoSangDoador":"O","indFatoRhDoador":"-","dscEmailDoador":"lmound28@twitpic.com","enderecoDoador":[{"dscLogradDoador":"Rua dos Ipês Roxos","numLogradDoador":420,"dscBairroDoador":"Jardim América","dscCidadeDoador":"Caucaia","dscUFDoador":"CE"}]},
+{"idDoador":82,"nomDoador":"Lucas Vieira Silva","indSexoDoador":" M","indTipoSangDoador":"O","indFatoRhDoador":"+","dscEmailDoador":"klandrean29@comsenz.com","enderecoDoador":[{"dscLogradDoador":"Avenida Santo Amaro","numLogradDoador":480,"dscBairroDoador":"Setor Central","dscCidadeDoador":"Campestre","dscUFDoador":"AL"}]},
+{"idDoador":83,"nomDoador":"Júlia Oliveira Costa","indSexoDoador":" F","indTipoSangDoador":"O","indFatoRhDoador":"-","dscEmailDoador":"bhansbury2a@noaa.gov","enderecoDoador":[{"dscLogradDoador":"Rua Haddock Lobo","numLogradDoador":375,"dscBairroDoador":"Vila Rica","dscCidadeDoador":"Acrelândia","dscUFDoador":"AC"}]},
+{"idDoador":84,"nomDoador":"Thiago Silva Santos","indSexoDoador":" M","indTipoSangDoador":"A","indFatoRhDoador":"-","dscEmailDoador":"lworsom2b@fc2.com","enderecoDoador":[{"dscLogradDoador":"Rua das Flores","numLogradDoador":320,"dscBairroDoador":"Umarizal","dscCidadeDoador":"São Mateus","dscUFDoador":"ES"}]},
+{"idDoador":85,"nomDoador":"Bruna Souza Almeida","indSexoDoador":" F","indTipoSangDoador":"B","indFatoRhDoador":"+","dscEmailDoador":"hanfonsi2c@digg.com","enderecoDoador":[{"dscLogradDoador":"Avenida das Camélias","numLogradDoador":585,"dscBairroDoador":"Centro","dscCidadeDoador":"Campo Grande","dscUFDoador":"MS"}]},
+{"idDoador":86,"nomDoador":"Rafael Pereira Silva","indSexoDoador":" M","indTipoSangDoador":"AB","indFatoRhDoador":"+","dscEmailDoador":"opendrey2d@washington.edu","enderecoDoador":[{"dscLogradDoador":"Avenida Presidente Vargas","numLogradDoador":330,"dscBairroDoador":"Jardim das Palmeiras","dscCidadeDoador":"Holambra","dscUFDoador":"SP"}]},
+{"idDoador":87,"nomDoador":"Manuela Costa Lima","indSexoDoador":" F","indTipoSangDoador":"AB","indFatoRhDoador":"+","dscEmailDoador":"ssterte2e@ft.com","enderecoDoador":[{"dscLogradDoador":"Rua Consolação","numLogradDoador":375,"dscBairroDoador":"Umarizal","dscCidadeDoador":"Acrelândia","dscUFDoador":"AC"}]},
+{"idDoador":88,"nomDoador":"Gabriel Gomes Oliveira","indSexoDoador":" M","indTipoSangDoador":"A","indFatoRhDoador":"+","dscEmailDoador":"kbedminster2f@scribd.com","enderecoDoador":[{"dscLogradDoador":"Avenida Presidente Vargas","numLogradDoador":330,"dscBairroDoador":"Santa Cruz","dscCidadeDoador":"São Mateus","dscUFDoador":"ES"}]},
+{"idDoador":89,"nomDoador":"Ana Clara Fernandes Silva","indSexoDoador":" F","indTipoSangDoador":"B","indFatoRhDoador":"+","dscEmailDoador":"cvandecappelle2g@1und1.de","enderecoDoador":[{"dscLogradDoador":"Avenida das Magnólias","numLogradDoador":490,"dscBairroDoador":"Tambiá","dscCidadeDoador":"Itapipoca","dscUFDoador":"CE"}]},
+{"idDoador":90,"nomDoador":"Marcos Carvalho Almeida","indSexoDoador":" M","indTipoSangDoador":"AB","indFatoRhDoador":"+","dscEmailDoador":"cpollard2h@homestead.com","enderecoDoador":[{"dscLogradDoador":"Avenida Getúlio Vargas","numLogradDoador":630,"dscBairroDoador":"Santo Ântonio","dscCidadeDoador":"Campo Grande","dscUFDoador":"MS"}]},
+{"idDoador":91,"nomDoador":"Camila Oliveira Silva","indSexoDoador":" F","indTipoSangDoador":"B","indFatoRhDoador":"-","dscEmailDoador":"cklimecki2i@tinypic.com","enderecoDoador":[{"dscLogradDoador":"Rua das Acácias","numLogradDoador":120,"dscBairroDoador":"Menino Deus","dscCidadeDoador":"Campestre","dscUFDoador":"AL"}]},
+{"idDoador":92,"nomDoador":"Marcelo Pereira Lima","indSexoDoador":" M","indTipoSangDoador":"B","indFatoRhDoador":"-","dscEmailDoador":"rferby2j@mashable.com","enderecoDoador":[{"dscLogradDoador":"Rua das Violetas","numLogradDoador":200,"dscBairroDoador":"Cidade Nova","dscCidadeDoador":"Alto Santo","dscUFDoador":"CE"}]},
+{"idDoador":93,"nomDoador":"Isabela Barbosa Almeida","indSexoDoador":" F","indTipoSangDoador":"AB","indFatoRhDoador":"-","dscEmailDoador":"clinneman2k@dropbox.com","enderecoDoador":[{"dscLogradDoador":"Avenida das Begônias","numLogradDoador":510,"dscBairroDoador":"Jardim América","dscCidadeDoador":"Caucaia","dscUFDoador":"CE"}]},
+{"idDoador":94,"nomDoador":"Matheus Gomes Silva","indSexoDoador":" M","indTipoSangDoador":"A","indFatoRhDoador":"+","dscEmailDoador":"lhulatt2l@google.com","enderecoDoador":[{"dscLogradDoador":"Avenida das Dálias","numLogradDoador":710,"dscBairroDoador":"Mooca","dscCidadeDoador":"Itapipoca","dscUFDoador":"CE"}]},
+{"idDoador":95,"nomDoador":"Larissa Vieira Costa","indSexoDoador":" F","indTipoSangDoador":"B","indFatoRhDoador":"+","dscEmailDoador":"ddodgshun2m@wikipedia.org","enderecoDoador":[{"dscLogradDoador":"Avenida Nove de Julho","numLogradDoador":560,"dscBairroDoador":"Boa Vista","dscCidadeDoador":"Acrelândia","dscUFDoador":"AC"}]},
+{"idDoador":96,"nomDoador":"Gustavo Oliveira Santos","indSexoDoador":" M","indTipoSangDoador":"O","indFatoRhDoador":"+","dscEmailDoador":"jzanussii2n@freewebs.com","enderecoDoador":[{"dscLogradDoador":"Avenida Juscelino Kubitschek","numLogradDoador":700,"dscBairroDoador":"Santo Amaro","dscCidadeDoador":"São Mateus","dscUFDoador":"ES"}]},
+{"idDoador":97,"nomDoador":"Carolina Ribeiro Almeida","indSexoDoador":" F","indTipoSangDoador":"AB","indFatoRhDoador":"-","dscEmailDoador":"bmccuthais2o@constantcontact.com","enderecoDoador":[{"dscLogradDoador":"Rua da Consolação Mentor","numLogradDoador":195,"dscBairroDoador":"Mooca","dscCidadeDoador":"Gravataí","dscUFDoador":"CE"}]},
+{"idDoador":98,"nomDoador":"Pedro Fernandes Lima","indSexoDoador":" M","indTipoSangDoador":"A","indFatoRhDoador":"-","dscEmailDoador":"ngove2p@stanford.edu","enderecoDoador":[{"dscLogradDoador":"Avenida dos Flamboyants","numLogradDoador":330,"dscBairroDoador":"Vila Rica","dscCidadeDoador":"Campo Grande","dscUFDoador":"MS"}]},
+{"idDoador":99,"nomDoador":"Fernanda Oliveira Costa","indSexoDoador":" F","indTipoSangDoador":"O","indFatoRhDoador":"-","dscEmailDoador":"jquincey2q@about.com","enderecoDoador":[{"dscLogradDoador":"Avenida das Hortênsias","numLogradDoador":480,"dscBairroDoador":"Adrianópolis","dscCidadeDoador":"Itapipoca","dscUFDoador":"CE"}]},
+{"idDoador":100,"nomDoador":"Felipe Pereira Santos","indSexoDoador":" M","indTipoSangDoador":"A","indFatoRhDoador":"+","dscEmailDoador":"scoffee2r@foxnews.com","enderecoDoador":[{"dscLogradDoador":"Rua dos Jardins","numLogradDoador":190,"dscBairroDoador":"Vila Rica","dscCidadeDoador":"Itapipoca","dscUFDoador":"CE"}]}]
+)
+
+-----------------------------------------------------------------------------------------
+// 10 - Criação da coleção doadorTeste
+db.doadorTeste.insertMany([{"idDoador":900,"nomDoador":"Ana Maria Oliveira","indSexoDoador":" F","indTipoSangDoador":"AB","indFatoRhDoador":"-","dscEmailDoador":"stownley0@simplemachines.org","enderecoDoador":[{"dscLogradDoador":"Rua dos Pinheiros","numLogradDoador":275,"dscBairroDoador":"Mooca","dscCidadeDoador":"Ponta Grossa","dscUFDoador":"PR"}]},
+{"idDoador":925,"nomDoador":"Marcos Pereira Rodrigues","indSexoDoador":" M","indTipoSangDoador":"B","indFatoRhDoador":"-","dscEmailDoador":"kcook1@timesonline.co.uk","enderecoDoador":[{"dscLogradDoador":"Avenida dos Flamboyants","numLogradDoador":330,"dscBairroDoador":"Tirol","dscCidadeDoador":"Holambra","dscUFDoador":"SP"}]},
+{"idDoador":950,"nomDoador":"Juliana da Silva Costa","indSexoDoador":" F","indTipoSangDoador":"O","indFatoRhDoador":"-","dscEmailDoador":"cpoveleye2@pen.io","enderecoDoador":[{"dscLogradDoador":"Rua dos Girassóis Amarelos","numLogradDoador":150,"dscBairroDoador":"Umarizal","dscCidadeDoador":"Caucaia","dscUFDoador":"CE"}]}])
+-------------------------------------------------------------------------------------------
+
+// 11 - Inclui os documentos da coleção doacao
+db.doacao.insertMany(
+[{"idDoacao":1,"idDoador":90,"datDoacao":{"$date":"2020-01-29T21:51:19.000Z"},"qtdSangueDoada":679},
+{"idDoacao":2,"idDoador":36,"datDoacao":{"$date":"2021-04-17T08:28:14.000Z"},"qtdSangueDoada":415},
+{"idDoacao":3,"idDoador":95,"datDoacao":{"$date":"2020-09-14T22:29:12.000Z"},"qtdSangueDoada":660},
+{"idDoacao":4,"idDoador":44,"datDoacao":{"$date":"2020-11-29T17:27:10.000Z"},"qtdSangueDoada":445},
+{"idDoacao":5,"idDoador":69,"datDoacao":{"$date":"2019-12-12T14:37:34.000Z"},"qtdSangueDoada":259},
+{"idDoacao":6,"idDoador":50,"datDoacao":{"$date":"2023-02-05T12:16:48.000Z"},"qtdSangueDoada":461},
+{"idDoacao":7,"idDoador":29,"datDoacao":{"$date":"2023-10-04T17:55:46.000Z"},"qtdSangueDoada":663},
+{"idDoacao":8,"idDoador":53,"datDoacao":{"$date":"2020-02-10T07:15:42.000Z"},"qtdSangueDoada":610},
+{"idDoacao":9,"idDoador":92,"datDoacao":{"$date":"2018-06-27T11:34:04.000Z"},"qtdSangueDoada":559},
+{"idDoacao":10,"idDoador":50,"datDoacao":{"$date":"2022-03-29T10:43:51.000Z"},"qtdSangueDoada":666},
+{"idDoacao":11,"idDoador":71,"datDoacao":{"$date":"2022-12-08T05:12:24.000Z"},"qtdSangueDoada":604},
+{"idDoacao":12,"idDoador":62,"datDoacao":{"$date":"2022-02-12T16:56:36.000Z"},"qtdSangueDoada":280},
+{"idDoacao":13,"idDoador":69,"datDoacao":{"$date":"2022-11-10T07:27:18.000Z"},"qtdSangueDoada":576},
+{"idDoacao":14,"idDoador":71,"datDoacao":{"$date":"2020-02-02T18:56:07.000Z"},"qtdSangueDoada":507},
+{"idDoacao":15,"idDoador":74,"datDoacao":{"$date":"2021-01-20T21:41:43.000Z"},"qtdSangueDoada":539},
+{"idDoacao":16,"idDoador":28,"datDoacao":{"$date":"2022-05-31T01:21:29.000Z"},"qtdSangueDoada":654},
+{"idDoacao":17,"idDoador":4,"datDoacao":{"$date":"2020-03-07T13:54:59.000Z"},"qtdSangueDoada":423},
+{"idDoacao":18,"idDoador":38,"datDoacao":{"$date":"2023-07-14T17:39:22.000Z"},"qtdSangueDoada":385},
+{"idDoacao":19,"idDoador":76,"datDoacao":{"$date":"2022-03-07T03:09:14.000Z"},"qtdSangueDoada":521},
+{"idDoacao":20,"idDoador":65,"datDoacao":{"$date":"2021-04-23T05:08:32.000Z"},"qtdSangueDoada":582},
+{"idDoacao":21,"idDoador":82,"datDoacao":{"$date":"2022-11-15T11:23:29.000Z"},"qtdSangueDoada":474},
+{"idDoacao":22,"idDoador":21,"datDoacao":{"$date":"2022-11-03T11:15:48.000Z"},"qtdSangueDoada":516},
+{"idDoacao":23,"idDoador":82,"datDoacao":{"$date":"2023-12-28T06:12:05.000Z"},"qtdSangueDoada":632},
+{"idDoacao":24,"idDoador":53,"datDoacao":{"$date":"2023-02-09T15:36:53.000Z"},"qtdSangueDoada":272},
+{"idDoacao":25,"idDoador":95,"datDoacao":{"$date":"2020-05-06T09:53:35.000Z"},"qtdSangueDoada":486},
+{"idDoacao":26,"idDoador":47,"datDoacao":{"$date":"2019-10-31T17:16:23.000Z"},"qtdSangueDoada":430},
+{"idDoacao":27,"idDoador":48,"datDoacao":{"$date":"2020-01-02T11:59:15.000Z"},"qtdSangueDoada":538},
+{"idDoacao":28,"idDoador":12,"datDoacao":{"$date":"2019-12-16T03:31:48.000Z"},"qtdSangueDoada":505},
+{"idDoacao":29,"idDoador":74,"datDoacao":{"$date":"2021-11-26T02:18:29.000Z"},"qtdSangueDoada":346},
+{"idDoacao":30,"idDoador":13,"datDoacao":{"$date":"2018-11-13T17:48:51.000Z"},"qtdSangueDoada":630},
+{"idDoacao":31,"idDoador":64,"datDoacao":{"$date":"2020-10-26T15:54:34.000Z"},"qtdSangueDoada":551},
+{"idDoacao":32,"idDoador":77,"datDoacao":{"$date":"2021-09-11T23:57:53.000Z"},"qtdSangueDoada":573},
+{"idDoacao":33,"idDoador":19,"datDoacao":{"$date":"2023-07-04T04:10:04.000Z"},"qtdSangueDoada":369},
+{"idDoacao":34,"idDoador":90,"datDoacao":{"$date":"2018-05-25T23:29:18.000Z"},"qtdSangueDoada":388},
+{"idDoacao":35,"idDoador":6,"datDoacao":{"$date":"2018-09-29T03:54:38.000Z"},"qtdSangueDoada":662},
+{"idDoacao":36,"idDoador":98,"datDoacao":{"$date":"2019-03-27T13:56:21.000Z"},"qtdSangueDoada":604},
+{"idDoacao":37,"idDoador":23,"datDoacao":{"$date":"2022-12-29T14:43:48.000Z"},"qtdSangueDoada":516},
+{"idDoacao":38,"idDoador":93,"datDoacao":{"$date":"2022-11-18T15:37:12.000Z"},"qtdSangueDoada":289},
+{"idDoacao":39,"idDoador":19,"datDoacao":{"$date":"2022-10-12T13:17:56.000Z"},"qtdSangueDoada":269},
+{"idDoacao":40,"idDoador":15,"datDoacao":{"$date":"2023-04-07T10:33:22.000Z"},"qtdSangueDoada":385},
+{"idDoacao":41,"idDoador":91,"datDoacao":{"$date":"2021-01-06T02:24:51.000Z"},"qtdSangueDoada":662},
+{"idDoacao":42,"idDoador":57,"datDoacao":{"$date":"2019-02-09T15:51:14.000Z"},"qtdSangueDoada":548},
+{"idDoacao":43,"idDoador":58,"datDoacao":{"$date":"2018-09-26T17:58:16.000Z"},"qtdSangueDoada":523},
+{"idDoacao":44,"idDoador":44,"datDoacao":{"$date":"2021-05-10T20:05:18.000Z"},"qtdSangueDoada":586},
+{"idDoacao":45,"idDoador":92,"datDoacao":{"$date":"2020-08-22T22:53:10.000Z"},"qtdSangueDoada":621},
+{"idDoacao":46,"idDoador":17,"datDoacao":{"$date":"2021-05-29T02:31:19.000Z"},"qtdSangueDoada":320},
+{"idDoacao":47,"idDoador":14,"datDoacao":{"$date":"2023-12-20T10:50:31.000Z"},"qtdSangueDoada":250},
+{"idDoacao":48,"idDoador":71,"datDoacao":{"$date":"2022-03-03T02:06:49.000Z"},"qtdSangueDoada":545},
+{"idDoacao":49,"idDoador":100,"datDoacao":{"$date":"2020-10-08T07:25:02.000Z"},"qtdSangueDoada":368},
+{"idDoacao":50,"idDoador":99,"datDoacao":{"$date":"2018-08-02T01:27:55.000Z"},"qtdSangueDoada":568},
+{"idDoacao":51,"idDoador":93,"datDoacao":{"$date":"2023-05-27T19:01:55.000Z"},"qtdSangueDoada":544},
+{"idDoacao":52,"idDoador":57,"datDoacao":{"$date":"2018-09-13T14:21:53.000Z"},"qtdSangueDoada":468},
+{"idDoacao":53,"idDoador":93,"datDoacao":{"$date":"2021-04-26T07:54:08.000Z"},"qtdSangueDoada":440},
+{"idDoacao":54,"idDoador":67,"datDoacao":{"$date":"2018-06-01T04:27:07.000Z"},"qtdSangueDoada":469},
+{"idDoacao":55,"idDoador":80,"datDoacao":{"$date":"2023-03-26T10:04:22.000Z"},"qtdSangueDoada":681},
+{"idDoacao":56,"idDoador":90,"datDoacao":{"$date":"2021-03-03T03:04:29.000Z"},"qtdSangueDoada":282},
+{"idDoacao":57,"idDoador":98,"datDoacao":{"$date":"2018-06-19T15:27:21.000Z"},"qtdSangueDoada":407},
+{"idDoacao":58,"idDoador":2,"datDoacao":{"$date":"2018-08-10T10:05:31.000Z"},"qtdSangueDoada":478},
+{"idDoacao":59,"idDoador":19,"datDoacao":{"$date":"2022-07-24T02:07:32.000Z"},"qtdSangueDoada":620},
+{"idDoacao":60,"idDoador":67,"datDoacao":{"$date":"2022-04-06T00:25:51.000Z"},"qtdSangueDoada":371},
+{"idDoacao":61,"idDoador":28,"datDoacao":{"$date":"2022-01-17T06:56:59.000Z"},"qtdSangueDoada":577},
+{"idDoacao":62,"idDoador":27,"datDoacao":{"$date":"2022-06-26T01:11:07.000Z"},"qtdSangueDoada":452},
+{"idDoacao":63,"idDoador":63,"datDoacao":{"$date":"2022-06-09T00:15:25.000Z"},"qtdSangueDoada":395},
+{"idDoacao":64,"idDoador":88,"datDoacao":{"$date":"2021-09-21T18:00:23.000Z"},"qtdSangueDoada":630},
+{"idDoacao":65,"idDoador":56,"datDoacao":{"$date":"2022-12-19T20:17:57.000Z"},"qtdSangueDoada":687},
+{"idDoacao":66,"idDoador":95,"datDoacao":{"$date":"2020-07-09T15:53:54.000Z"},"qtdSangueDoada":455},
+{"idDoacao":67,"idDoador":57,"datDoacao":{"$date":"2022-01-05T15:49:58.000Z"},"qtdSangueDoada":271},
+{"idDoacao":68,"idDoador":79,"datDoacao":{"$date":"2018-06-03T11:34:43.000Z"},"qtdSangueDoada":412},
+{"idDoacao":69,"idDoador":69,"datDoacao":{"$date":"2020-04-06T07:31:50.000Z"},"qtdSangueDoada":490},
+{"idDoacao":70,"idDoador":67,"datDoacao":{"$date":"2022-09-02T01:37:23.000Z"},"qtdSangueDoada":626},
+{"idDoacao":71,"idDoador":6,"datDoacao":{"$date":"2023-07-29T02:14:53.000Z"},"qtdSangueDoada":523},
+{"idDoacao":72,"idDoador":7,"datDoacao":{"$date":"2023-01-15T04:22:41.000Z"},"qtdSangueDoada":390},
+{"idDoacao":73,"idDoador":78,"datDoacao":{"$date":"2022-11-30T07:13:32.000Z"},"qtdSangueDoada":475},
+{"idDoacao":74,"idDoador":78,"datDoacao":{"$date":"2022-11-06T21:20:07.000Z"},"qtdSangueDoada":430},
+{"idDoacao":75,"idDoador":96,"datDoacao":{"$date":"2022-08-06T19:45:20.000Z"},"qtdSangueDoada":576},
+{"idDoacao":76,"idDoador":71,"datDoacao":{"$date":"2022-09-15T18:48:03.000Z"},"qtdSangueDoada":429},
+{"idDoacao":77,"idDoador":56,"datDoacao":{"$date":"2023-12-05T12:45:26.000Z"},"qtdSangueDoada":273},
+{"idDoacao":78,"idDoador":25,"datDoacao":{"$date":"2021-10-07T01:00:27.000Z"},"qtdSangueDoada":652},
+{"idDoacao":79,"idDoador":83,"datDoacao":{"$date":"2020-04-11T05:07:23.000Z"},"qtdSangueDoada":308},
+{"idDoacao":80,"idDoador":23,"datDoacao":{"$date":"2021-06-26T20:04:27.000Z"},"qtdSangueDoada":341},
+{"idDoacao":81,"idDoador":32,"datDoacao":{"$date":"2021-12-18T13:40:03.000Z"},"qtdSangueDoada":304},
+{"idDoacao":82,"idDoador":85,"datDoacao":{"$date":"2023-03-06T13:40:30.000Z"},"qtdSangueDoada":548},
+{"idDoacao":83,"idDoador":60,"datDoacao":{"$date":"2020-09-30T00:49:54.000Z"},"qtdSangueDoada":356},
+{"idDoacao":84,"idDoador":75,"datDoacao":{"$date":"2020-05-13T14:09:19.000Z"},"qtdSangueDoada":665},
+{"idDoacao":85,"idDoador":61,"datDoacao":{"$date":"2022-01-09T03:26:58.000Z"},"qtdSangueDoada":393},
+{"idDoacao":86,"idDoador":29,"datDoacao":{"$date":"2021-11-06T04:35:03.000Z"},"qtdSangueDoada":456},
+{"idDoacao":87,"idDoador":84,"datDoacao":{"$date":"2024-01-12T16:25:50.000Z"},"qtdSangueDoada":446},
+{"idDoacao":88,"idDoador":79,"datDoacao":{"$date":"2022-04-12T15:15:39.000Z"},"qtdSangueDoada":629},
+{"idDoacao":89,"idDoador":81,"datDoacao":{"$date":"2021-01-22T21:59:32.000Z"},"qtdSangueDoada":521},
+{"idDoacao":90,"idDoador":88,"datDoacao":{"$date":"2022-01-10T05:50:06.000Z"},"qtdSangueDoada":288},
+{"idDoacao":91,"idDoador":28,"datDoacao":{"$date":"2022-05-09T01:11:51.000Z"},"qtdSangueDoada":583},
+{"idDoacao":92,"idDoador":28,"datDoacao":{"$date":"2020-11-26T01:50:33.000Z"},"qtdSangueDoada":386},
+{"idDoacao":93,"idDoador":73,"datDoacao":{"$date":"2021-11-26T18:48:18.000Z"},"qtdSangueDoada":286},
+{"idDoacao":94,"idDoador":6,"datDoacao":{"$date":"2019-02-23T08:57:29.000Z"},"qtdSangueDoada":287},
+{"idDoacao":95,"idDoador":28,"datDoacao":{"$date":"2022-07-09T05:56:53.000Z"},"qtdSangueDoada":345},
+{"idDoacao":96,"idDoador":39,"datDoacao":{"$date":"2021-08-21T14:33:04.000Z"},"qtdSangueDoada":400},
+{"idDoacao":97,"idDoador":12,"datDoacao":{"$date":"2020-06-12T01:11:03.000Z"},"qtdSangueDoada":679},
+{"idDoacao":98,"idDoador":35,"datDoacao":{"$date":"2023-09-04T16:11:17.000Z"},"qtdSangueDoada":272},
+{"idDoacao":99,"idDoador":96,"datDoacao":{"$date":"2023-10-25T19:01:57.000Z"},"qtdSangueDoada":364},
+{"idDoacao":100,"idDoador":36,"datDoacao":{"$date":"2018-04-27T13:49:38.000Z"},"qtdSangueDoada":300},
+{"idDoacao":101,"idDoador":46,"datDoacao":{"$date":"2019-12-08T08:17:50.000Z"},"qtdSangueDoada":403},
+{"idDoacao":102,"idDoador":67,"datDoacao":{"$date":"2020-10-03T00:31:24.000Z"},"qtdSangueDoada":374},
+{"idDoacao":103,"idDoador":90,"datDoacao":{"$date":"2022-03-26T17:26:21.000Z"},"qtdSangueDoada":506},
+{"idDoacao":104,"idDoador":12,"datDoacao":{"$date":"2019-01-17T15:56:29.000Z"},"qtdSangueDoada":650},
+{"idDoacao":105,"idDoador":95,"datDoacao":{"$date":"2020-02-21T19:25:16.000Z"},"qtdSangueDoada":684},
+{"idDoacao":106,"idDoador":72,"datDoacao":{"$date":"2022-04-07T17:13:35.000Z"},"qtdSangueDoada":337},
+{"idDoacao":107,"idDoador":30,"datDoacao":{"$date":"2019-05-09T19:29:42.000Z"},"qtdSangueDoada":272},
+{"idDoacao":108,"idDoador":21,"datDoacao":{"$date":"2019-08-23T12:39:09.000Z"},"qtdSangueDoada":570},
+{"idDoacao":109,"idDoador":22,"datDoacao":{"$date":"2022-07-03T17:51:16.000Z"},"qtdSangueDoada":302},
+{"idDoacao":110,"idDoador":78,"datDoacao":{"$date":"2022-08-23T01:02:17.000Z"},"qtdSangueDoada":617},
+{"idDoacao":111,"idDoador":84,"datDoacao":{"$date":"2018-04-18T18:17:21.000Z"},"qtdSangueDoada":422},
+{"idDoacao":112,"idDoador":42,"datDoacao":{"$date":"2022-08-21T13:36:17.000Z"},"qtdSangueDoada":510},
+{"idDoacao":113,"idDoador":30,"datDoacao":{"$date":"2020-03-07T01:13:08.000Z"},"qtdSangueDoada":476},
+{"idDoacao":114,"idDoador":75,"datDoacao":{"$date":"2018-09-07T00:09:15.000Z"},"qtdSangueDoada":338},
+{"idDoacao":115,"idDoador":96,"datDoacao":{"$date":"2020-07-09T10:15:27.000Z"},"qtdSangueDoada":628},
+{"idDoacao":116,"idDoador":1,"datDoacao":{"$date":"2019-09-19T05:37:59.000Z"},"qtdSangueDoada":310},
+{"idDoacao":117,"idDoador":65,"datDoacao":{"$date":"2022-10-28T14:12:04.000Z"},"qtdSangueDoada":628},
+{"idDoacao":118,"idDoador":19,"datDoacao":{"$date":"2021-05-29T09:32:01.000Z"},"qtdSangueDoada":548},
+{"idDoacao":119,"idDoador":22,"datDoacao":{"$date":"2019-03-12T13:30:00.000Z"},"qtdSangueDoada":602},
+{"idDoacao":120,"idDoador":16,"datDoacao":{"$date":"2023-09-12T01:39:06.000Z"},"qtdSangueDoada":564},
+{"idDoacao":121,"idDoador":14,"datDoacao":{"$date":"2021-06-21T16:40:35.000Z"},"qtdSangueDoada":277},
+{"idDoacao":122,"idDoador":67,"datDoacao":{"$date":"2019-08-25T01:22:30.000Z"},"qtdSangueDoada":672},
+{"idDoacao":123,"idDoador":65,"datDoacao":{"$date":"2020-12-25T13:46:46.000Z"},"qtdSangueDoada":304},
+{"idDoacao":124,"idDoador":76,"datDoacao":{"$date":"2022-08-25T04:25:28.000Z"},"qtdSangueDoada":432},
+{"idDoacao":125,"idDoador":98,"datDoacao":{"$date":"2020-11-15T02:58:35.000Z"},"qtdSangueDoada":663},
+{"idDoacao":126,"idDoador":1,"datDoacao":{"$date":"2018-05-06T06:13:01.000Z"},"qtdSangueDoada":269},
+{"idDoacao":127,"idDoador":18,"datDoacao":{"$date":"2024-03-19T15:35:11.000Z"},"qtdSangueDoada":277},
+{"idDoacao":128,"idDoador":64,"datDoacao":{"$date":"2020-05-23T14:13:28.000Z"},"qtdSangueDoada":581},
+{"idDoacao":129,"idDoador":33,"datDoacao":{"$date":"2022-08-09T02:45:01.000Z"},"qtdSangueDoada":489},
+{"idDoacao":130,"idDoador":85,"datDoacao":{"$date":"2023-09-12T02:14:35.000Z"},"qtdSangueDoada":299},
+{"idDoacao":131,"idDoador":14,"datDoacao":{"$date":"2020-01-07T20:46:58.000Z"},"qtdSangueDoada":427},
+{"idDoacao":132,"idDoador":36,"datDoacao":{"$date":"2022-06-10T14:48:30.000Z"},"qtdSangueDoada":253},
+{"idDoacao":133,"idDoador":93,"datDoacao":{"$date":"2023-10-28T19:08:31.000Z"},"qtdSangueDoada":563},
+{"idDoacao":134,"idDoador":6,"datDoacao":{"$date":"2019-03-26T06:28:16.000Z"},"qtdSangueDoada":584},
+{"idDoacao":135,"idDoador":73,"datDoacao":{"$date":"2019-05-23T16:27:56.000Z"},"qtdSangueDoada":493},
+{"idDoacao":136,"idDoador":48,"datDoacao":{"$date":"2018-04-28T20:48:04.000Z"},"qtdSangueDoada":692},
+{"idDoacao":137,"idDoador":6,"datDoacao":{"$date":"2018-11-09T17:36:35.000Z"},"qtdSangueDoada":667},
+{"idDoacao":138,"idDoador":72,"datDoacao":{"$date":"2023-10-16T21:12:00.000Z"},"qtdSangueDoada":439},
+{"idDoacao":139,"idDoador":12,"datDoacao":{"$date":"2021-01-23T17:52:36.000Z"},"qtdSangueDoada":351},
+{"idDoacao":140,"idDoador":85,"datDoacao":{"$date":"2023-06-22T17:24:57.000Z"},"qtdSangueDoada":587},
+{"idDoacao":141,"idDoador":14,"datDoacao":{"$date":"2019-09-26T12:03:59.000Z"},"qtdSangueDoada":472},
+{"idDoacao":142,"idDoador":10,"datDoacao":{"$date":"2022-08-13T16:59:36.000Z"},"qtdSangueDoada":633},
+{"idDoacao":143,"idDoador":86,"datDoacao":{"$date":"2023-07-25T00:42:35.000Z"},"qtdSangueDoada":691},
+{"idDoacao":144,"idDoador":64,"datDoacao":{"$date":"2018-12-09T09:01:26.000Z"},"qtdSangueDoada":269},
+{"idDoacao":145,"idDoador":18,"datDoacao":{"$date":"2024-03-22T21:30:33.000Z"},"qtdSangueDoada":305},
+{"idDoacao":146,"idDoador":55,"datDoacao":{"$date":"2023-04-24T13:10:26.000Z"},"qtdSangueDoada":344},
+{"idDoacao":147,"idDoador":88,"datDoacao":{"$date":"2021-12-13T01:55:47.000Z"},"qtdSangueDoada":358},
+{"idDoacao":148,"idDoador":81,"datDoacao":{"$date":"2021-12-08T12:24:01.000Z"},"qtdSangueDoada":668},
+{"idDoacao":149,"idDoador":18,"datDoacao":{"$date":"2020-08-30T14:34:05.000Z"},"qtdSangueDoada":257},
+{"idDoacao":150,"idDoador":50,"datDoacao":{"$date":"2021-07-29T08:45:50.000Z"},"qtdSangueDoada":470},
+{"idDoacao":151,"idDoador":64,"datDoacao":{"$date":"2022-05-11T16:51:20.000Z"},"qtdSangueDoada":291},
+{"idDoacao":152,"idDoador":80,"datDoacao":{"$date":"2019-03-27T13:33:18.000Z"},"qtdSangueDoada":697},
+{"idDoacao":153,"idDoador":31,"datDoacao":{"$date":"2020-12-30T08:21:00.000Z"},"qtdSangueDoada":337},
+{"idDoacao":154,"idDoador":71,"datDoacao":{"$date":"2023-02-17T11:43:10.000Z"},"qtdSangueDoada":493},
+{"idDoacao":155,"idDoador":10,"datDoacao":{"$date":"2020-06-18T23:08:27.000Z"},"qtdSangueDoada":528},
+{"idDoacao":156,"idDoador":94,"datDoacao":{"$date":"2022-03-24T05:29:03.000Z"},"qtdSangueDoada":383},
+{"idDoacao":157,"idDoador":100,"datDoacao":{"$date":"2020-08-19T02:15:46.000Z"},"qtdSangueDoada":611},
+{"idDoacao":158,"idDoador":7,"datDoacao":{"$date":"2019-08-31T21:23:39.000Z"},"qtdSangueDoada":258},
+{"idDoacao":159,"idDoador":96,"datDoacao":{"$date":"2019-05-25T01:12:29.000Z"},"qtdSangueDoada":382},
+{"idDoacao":160,"idDoador":27,"datDoacao":{"$date":"2019-06-11T22:18:36.000Z"},"qtdSangueDoada":638},
+{"idDoacao":161,"idDoador":83,"datDoacao":{"$date":"2018-09-26T18:07:27.000Z"},"qtdSangueDoada":547},
+{"idDoacao":162,"idDoador":22,"datDoacao":{"$date":"2023-12-07T23:02:45.000Z"},"qtdSangueDoada":657},
+{"idDoacao":163,"idDoador":77,"datDoacao":{"$date":"2019-11-29T07:44:53.000Z"},"qtdSangueDoada":324},
+{"idDoacao":164,"idDoador":33,"datDoacao":{"$date":"2020-02-19T20:42:21.000Z"},"qtdSangueDoada":518},
+{"idDoacao":165,"idDoador":35,"datDoacao":{"$date":"2020-11-11T20:57:31.000Z"},"qtdSangueDoada":683},
+{"idDoacao":166,"idDoador":7,"datDoacao":{"$date":"2023-03-29T20:20:51.000Z"},"qtdSangueDoada":580},
+{"idDoacao":167,"idDoador":99,"datDoacao":{"$date":"2019-04-13T01:23:00.000Z"},"qtdSangueDoada":281},
+{"idDoacao":168,"idDoador":33,"datDoacao":{"$date":"2019-06-08T23:41:56.000Z"},"qtdSangueDoada":584},
+{"idDoacao":169,"idDoador":24,"datDoacao":{"$date":"2023-08-15T02:13:31.000Z"},"qtdSangueDoada":692},
+{"idDoacao":170,"idDoador":68,"datDoacao":{"$date":"2022-06-06T20:13:03.000Z"},"qtdSangueDoada":402},
+{"idDoacao":171,"idDoador":18,"datDoacao":{"$date":"2018-09-12T10:42:09.000Z"},"qtdSangueDoada":651},
+{"idDoacao":172,"idDoador":11,"datDoacao":{"$date":"2018-12-14T23:25:30.000Z"},"qtdSangueDoada":593},
+{"idDoacao":173,"idDoador":11,"datDoacao":{"$date":"2023-04-15T08:14:33.000Z"},"qtdSangueDoada":562},
+{"idDoacao":174,"idDoador":99,"datDoacao":{"$date":"2020-10-28T05:38:56.000Z"},"qtdSangueDoada":313},
+{"idDoacao":175,"idDoador":20,"datDoacao":{"$date":"2018-09-08T16:52:16.000Z"},"qtdSangueDoada":583},
+{"idDoacao":176,"idDoador":19,"datDoacao":{"$date":"2021-09-29T13:06:28.000Z"},"qtdSangueDoada":391},
+{"idDoacao":177,"idDoador":92,"datDoacao":{"$date":"2022-12-21T15:53:31.000Z"},"qtdSangueDoada":332},
+{"idDoacao":178,"idDoador":37,"datDoacao":{"$date":"2020-05-10T19:09:16.000Z"},"qtdSangueDoada":263},
+{"idDoacao":179,"idDoador":73,"datDoacao":{"$date":"2021-03-29T19:46:57.000Z"},"qtdSangueDoada":577},
+{"idDoacao":180,"idDoador":60,"datDoacao":{"$date":"2023-07-15T19:00:09.000Z"},"qtdSangueDoada":503},
+{"idDoacao":181,"idDoador":8,"datDoacao":{"$date":"2021-11-08T02:21:02.000Z"},"qtdSangueDoada":568},
+{"idDoacao":182,"idDoador":36,"datDoacao":{"$date":"2023-11-02T23:36:41.000Z"},"qtdSangueDoada":566},
+{"idDoacao":183,"idDoador":67,"datDoacao":{"$date":"2018-11-04T21:15:48.000Z"},"qtdSangueDoada":695},
+{"idDoacao":184,"idDoador":50,"datDoacao":{"$date":"2022-08-09T15:27:45.000Z"},"qtdSangueDoada":295},
+{"idDoacao":185,"idDoador":45,"datDoacao":{"$date":"2019-02-11T01:02:48.000Z"},"qtdSangueDoada":666},
+{"idDoacao":186,"idDoador":11,"datDoacao":{"$date":"2023-02-19T03:48:36.000Z"},"qtdSangueDoada":513},
+{"idDoacao":187,"idDoador":48,"datDoacao":{"$date":"2020-06-21T18:01:18.000Z"},"qtdSangueDoada":436},
+{"idDoacao":188,"idDoador":33,"datDoacao":{"$date":"2021-06-18T12:42:22.000Z"},"qtdSangueDoada":698},
+{"idDoacao":189,"idDoador":40,"datDoacao":{"$date":"2019-11-21T01:11:24.000Z"},"qtdSangueDoada":604},
+{"idDoacao":190,"idDoador":11,"datDoacao":{"$date":"2022-10-31T14:08:47.000Z"},"qtdSangueDoada":322},
+{"idDoacao":191,"idDoador":96,"datDoacao":{"$date":"2022-12-16T12:44:29.000Z"},"qtdSangueDoada":375},
+{"idDoacao":192,"idDoador":13,"datDoacao":{"$date":"2019-03-17T22:00:40.000Z"},"qtdSangueDoada":643},
+{"idDoacao":193,"idDoador":60,"datDoacao":{"$date":"2023-04-25T23:40:52.000Z"},"qtdSangueDoada":387},
+{"idDoacao":194,"idDoador":17,"datDoacao":{"$date":"2023-02-07T07:41:51.000Z"},"qtdSangueDoada":602},
+{"idDoacao":195,"idDoador":98,"datDoacao":{"$date":"2020-04-16T04:29:34.000Z"},"qtdSangueDoada":333},
+{"idDoacao":196,"idDoador":29,"datDoacao":{"$date":"2022-12-09T12:00:55.000Z"},"qtdSangueDoada":650},
+{"idDoacao":197,"idDoador":35,"datDoacao":{"$date":"2021-09-04T05:52:02.000Z"},"qtdSangueDoada":478},
+{"idDoacao":198,"idDoador":52,"datDoacao":{"$date":"2019-11-08T10:43:46.000Z"},"qtdSangueDoada":564},
+{"idDoacao":199,"idDoador":94,"datDoacao":{"$date":"2019-09-26T01:46:54.000Z"},"qtdSangueDoada":475},
+{"idDoacao":200,"idDoador":19,"datDoacao":{"$date":"2019-03-16T11:27:21.000Z"},"qtdSangueDoada":597}]
+)
+-----------------------------------------------------------------------------------------
+// 12 -  Mostra a quantidade de documentos da coleção doador.
+db.doador.countDocuments()
+-----------------------------------------------------------------------------------------
+// 13 - Apresenta todos os conteúdos dos documentos da coleção doador. 
+//Como a coleção doador contém 100 elementos (conforme o método acima), 
+// sugerimos mostrar os 10 primeiros. Nesse caso, acrescenta-se a opção limit.
+db.doacao.find().limit(10)
+-----------------------------------------------------------------------------------------
+// 14 - Excluir uma coleção completa do banco de dados (estrutura e dados). Vamos excluir a coleção doadorTeste, que foi criada somente para aplicação desse método.
+db.doadorTeste.drop()
+-----------------------------------------------------------------------------------------
+// 15 - Verificar que não existe mais a coleção doadorTeste no banco de dados bancoDoacaoSangue
+show collections

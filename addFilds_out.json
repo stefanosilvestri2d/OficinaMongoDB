@@ -1,0 +1,145 @@
+db.doacao.aggregate([
+    {
+        $lookup: {
+            from: "doador",
+            localField: "idDoador",
+            foreignField: "idDoador",
+            as: "doador_info"
+        }
+    },
+    {
+        $unwind: "$doador_info"
+    },
+    {
+        $match: {
+            "datDoacao.$date": {
+    		$gte: "2021-01-01T00:00:00.000Z",
+    		$lt: "2022-01-01T00:00:00.000Z"
+  }
+        }
+    },
+    {
+        $redact: {
+            $cond: {
+                if: { $gt: ["$qtdSangueDoada", 650] },
+                then: "$$DESCEND",
+                else: "$$PRUNE"
+            }
+        }
+    }
+])
+
+
+
+
+db.doacao.aggregate([
+  {
+    $addFields: {
+      mesesDesdeDoacao: {
+        $dateDiff: {
+          startDate: "datDoacao.$date",
+          endDate: new Date(),
+          unit: "month"
+        }
+      }
+    }
+  }
+])
+
+db.doacao.aggregate([
+  {
+    $lookup: {
+      from: "doador",
+      localField: "idDoador",
+      foreignField: "idDoador",
+      as: "doador_info"
+    }
+  },
+  {
+    $unwind: "$doador_info"
+  },
+  {
+    $match: {
+      "datDoacao.$date": {
+        $gte: "2021-01-01T00:00:00.000Z",
+        $lt: "2022-01-01T00:00:00.000Z"
+      },
+      "qtdSangueDoada": { $gt: 600 }
+    }
+  }])
+
+ 
+
+ 
+  db.doacao.aggregate([
+  {
+    $lookup: {
+      from: "doador",
+      localField: "idDoador",
+      foreignField: "idDoador",
+      as: "doador_info"
+    }
+  },
+  {
+    $unwind: "$doador_info"
+  },
+    {
+    $redact: {
+      $cond: {
+        if: { $eq: ["$doador_info.enderecoDoador.dscUFDoador", "CE"] },
+        then: "$$DESCEND",
+        else: "$$PRUNE"
+      }
+    }
+  },
+  {
+    $project: {
+      "_id": 1,
+      "datDoacao": 1,
+      "qtdSangueDoada": 1,
+      "nomDoador": "$doador_info.nomDoador"
+    }
+  }
+])
+
+//Cria nova coleção com uma nova chave, denominada doadorQuantDoacao, campo calculado que informa quantas doações cada doador fez.
+//$addFields acrescenta esse campo na coleção doador.
+//Gera a saída com o nome da nova coleção.
+db.doador.aggregate([
+  {
+    $lookup: {
+      from: "doacao",
+      localField: "idDoador",
+      foreignField: "idDoador",
+      as: "doacoes"
+    }
+  },
+  {
+    $addFields: {
+      numeroDoacoes: { $size: "$doacoes" }
+    }
+  },
+  {
+    $out: "doadorQuantDoacao"
+  }
+])
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,75 @@
+       FUNÇÕES AGREGADAS E OPÇÕES
+       --------------------------
+//1 - Calcula a média de sangue doada por Doador. Mostrar o código do doador e a média com duas casas decimais
+//Construção em estágios - Estágio 1 - $group: 
+{
+      _id: "$idDoador",
+      mediaQuantidadeSangue: { $avg: "$qtdSangueDoada" }
+    }
+//Estágio 2 - $project
+      _id:1,
+      mediaQuantidadeSangue: { $round: ["$mediaQuantidadeSangue", 2] }
+
+-----------------------------------------------------------------------------------------
+//2 - Quantidade de doadores do estado do Espírito Santo
+//Estágio 1 - $match: 
+      "enderecoDoador.dscUFDoador": "ES"
+//Estágio 2 - $count
+    "quantDoadores"
+-----------------------------------------------------------------------------------------
+//3 - Fazer uma consulta para mostrar os dados do doador e a soma da quantidade de sangue doada 
+//por doador. Listar somente doadores que doaram, na soma, acima de de 1500 ml. 
+//Estágio 1 - $group:
+      _id: "$idDoador",
+      totalDoacao: { $sum: "$qtdSangueDoada" } 
+//Estágio 2 - $match:
+      totalDoacao: { $gt: 1500 }
+//Estágio 3 - $lookup:
+      from: "doador",
+      localField: "_id", 
+      foreignField: "idDoador",
+      as: "doadorInfo"
+ //Estágio 4 - $unwind: 
+	  "$doadorInfo"
+//Estágio 5 - $project:
+	  _id:0,
+      idDoador: "$doadorInfo.idDoador",
+      nomDoador: "$doadorInfo.nomDoador",
+      totalDoacao: 1
+//Estágio 6 - $sort: 
+nomDoador: 1
+-----------------------------------------------------------------------------------------
+//4 - Listar a média da quantidade de sangue doada por estado do doador.
+db.doacao.aggregate([
+  {
+    $lookup: {
+      from: "doador",
+      localField: "idDoador",
+      foreignField: "idDoador",
+      as: "doadorInfo"
+    }
+  },
+  {
+    $unwind: "$doadorInfo"
+  },
+  {
+    $group: {
+      _id: "$doadorInfo.enderecoDoador.dscUFDoador",
+      mediaQuantidadeSangue: {$avg: "$qtdSangueDoada"}
+    }
+  },
+  {
+    $project: {
+	  _id: 0,
+      estadoDoador: "$_id",
+      mediaQuantidadeSangue: "$mediaQuantidadeSangue"
+    }
+  }
+])
+-----------------------------------------------------------------------------------------
+
+
+
+
+
+

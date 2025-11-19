@@ -1,0 +1,28 @@
+//COMANDO FIND() COM EXPRESSÕES REGULARES
+
+//1 - Apresenta todos os doadores que tenha Maria no nome ou sobrenome. 
+// Observar que virão Maria, Mariana, etc. 
+// uso de expressão regular - O comando diferencia maiúsculo de minúsculo
+
+db.doador.find({nomDoador: /Maria/})
+
+//2 - Apresenta todos os doadores que tenham no primeiro nome Pedro.
+//uso de expressão regular - O comando diferencia maiúsculo de minúsculo
+
+db.doador.find({nomDoador: /^Pedro/})
+
+//3 - Apresenta todos os doadores que tenham no primeiro nome Pedro.
+//uso de expressão regular - O comando não diferencia maiúsculo de minúsculo
+
+db.doador.find({nomDoador: /^pedro/i})
+
+//4 - Apresenta todos os doadores que tenham no último sobrenome Oliveira.
+//uso de expressão regular - O comando não diferencia maiúsculo de minúsculo
+
+db.doador.find({nomDoador:/oliveira$/i})
+
+//5 - Apresenta todos os doadores que tenham as letras t, v ou z em alguma posição do nome
+//uso de expressão regular - O comando não diferencia maiúsculo de minúsculo
+
+db.doador.find({nomDoador:/[tvz]/i})
+

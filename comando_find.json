@@ -1,0 +1,90 @@
+COMANDOS DE SELEÇÃO FIND() E OPÇÕES
+-----------------------------------
+//1 - Apresenta os 5 (cinco) primeiros documentos da coleção doador
+db.doador.find(
+{},
+{ 
+_id:0,
+idDoador: 1,
+enderecoDoador: 1
+}
+).limit(5)
+//Obs.: Caso queira mostrar um campo do array, por exemplo, dscCidadeDoador, trocar por:
+//"enderecoDoador.dscCidadeDoador":1
+------------------------------------------------------------------------------------
+//2 - Mostrar os dados do doador Ana Maria Oliveira e o do lanche,
+// uso do operador de igualdade ($eq)
+db.doador.find({nomDoador:{$eq:"Ana Maria Oliveira"}},
+{ 
+_id:0,
+idDoador: 1,
+nomDoador: 1,
+"enderecoDoador.dscCidadeDoador": 1,
+dscLancheDoador:1
+}
+)
+------------------------------------------------------------------------------------
+//3 - Consulta todos os dados dos doadores que moram no estado do Ceará(CE) que tenham 
+// tipo sanguíneo 'A' e Fator Rh '+'.
+db.doador.find({$and:[{indTipoSangDoador:"O"},{indFatoRhDoador:"+"},
+  {enderecoDoador: {
+    $elemMatch: {
+      dscUFDoador: "CE"
+    }
+  }}]
+})
+------------------------------------------------------------------------------------
+//4 - Mostrar todos os dados dos doadores dos tipos sanguíneos A ou O, uso do operador relacional $in.
+db.doador.find({indTipoSangDoador: {$in:['A','O']}})
+------------------------------------------------------------------------------------
+//5 - Mostrar os seguintes dados dos doadores (código, nome,cidade, estado e email) 
+// que moram nas cidades de Gravataí-CE ou Campo Grande-MS e que sejam do tipo sanguíneo 
+// 'AB' e RH '+'. Uso do operadores lógicos $and e $or
+db.doador.find({
+$and: [
+    { indTipoSangDoador: "AB" },
+    { indFatoRhDoador: "+" },
+    {
+        enderecoDoador: {
+            $elemMatch: {
+              $or: [
+    { $and: [{ dscCidadeDoador: "Gravataí" }, { dscUFDoador: "CE" }] },
+    { $and: [{ dscCidadeDoador: "Campo Grande" }, { dscUFDoador: "MS" }] }
+] } } } ] },
+{_id:0,
+idDoador:1,
+nomDoador:1,
+"enderecoDoador.dscCidadeDoador": 1,
+"enderecoDoador.dscUFDoador": 1,
+dscEmailDoador: 1
+}
+ )
+------------------------------------------------------------------------------------
+
+//6 - Apresenta todos os dados das doações maiores de 690 ml de sangue. 
+//Uso do operador relacional maior que ($gt)
+db.doacao.find({qtdSangueDoada:{$gt:690}})
+------------------------------------------------------------------------------------
+//7 - Faz uma consulta para mostrar as doações no ano de 2021. Uso do tipo datetime e dos
+//operadores relacionais maior ou igual ($gte) e menor que ($lt). Apresentar apenas os 5 (cinco)
+//primeiros resultados
+db.doacao.find({
+  "datDoacao.$date": {
+    $gte: "2021-01-01T00:00:00.000Z",
+    $lt: "2022-01-01T00:00:00.000Z"
+  }
+}).limit(5)
+------------------------------------------------------------------------------------
+// 8 - Fazer uma simulação para mostrar do doador de código igual a 75 (código 
+// e quantidade de sangue doada), acrescentando 200 à quantidade de sangue doada. 
+// Não é atualização, apenas uma consulta.
+db.doacao.find(
+  { 
+  idDoador: 75 
+  },
+  {
+    _id:0,
+    idDoacao: 1,
+    qtdSangueDoada: { $add: ["$qtdSangueDoada", 200] }
+  }
+)
